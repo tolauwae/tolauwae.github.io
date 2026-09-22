@@ -1,0 +1,56 @@
+.block-structure {
+    display: block;
+    user-select: none;
+    width: 100%;
+    height: auto;
+    color: var(--text);
+}
+
+.block-structure .box,
+.block-structure .divider,
+.block-structure .bracket {
+    fill: var(--shallow);
+    fill-opacity: 0.6;
+    stroke: currentcolor;
+    stroke-width: 2;
+}
+
+.block-structure .maroon {
+    fill: var(--maroon);
+    fill-opacity: 0.6;
+}
+
+.block-structure .green {
+    fill: var(--green);
+    fill-opacity: 0.6;
+}
+
+.block-structure .marker {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: max-content;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 8px;
+    background-color: var(--shade);
+    color: var(--text-inverse);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.block-structure .label {
+    fill: currentcolor;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+
+.block-structure .label.small {
+    font-size: 28px;
+}
+
+.block-structure .label.main {
+    font-size: 36px;
+}

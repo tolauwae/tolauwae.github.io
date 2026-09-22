@@ -11,6 +11,10 @@
     display: none !important;
   }
 
+  #toc {
+    display: none !important;
+  }
+
   .page-header,
   .page-header p {
     color: var(--text) !important;

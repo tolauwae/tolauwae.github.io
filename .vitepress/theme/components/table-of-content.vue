@@ -32,19 +32,20 @@ const {page} = useData()
 
 h2 {
   margin: 0 0 var(--space-2);
-  font-family: var(--serif);
+  font-family: var(--sans-serif);
   font-size: var(--font-size-toc-heading);
 }
 
 :deep(ul) {
   margin: 0;
   padding: 0;
+  padding-left: 0 !important;
   list-style: none;
 }
 
 :deep(a) {
   color: var(--subtext);
-  font-family: var(--serif);
+  font-family: var(--sans-serif);
   font-size: var(--toc);
   line-height: 1.0;
   text-decoration: none;

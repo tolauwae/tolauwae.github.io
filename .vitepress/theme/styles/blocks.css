@@ -1,0 +1,57 @@
+figure, .custom-block, div.vp-adaptive-theme, table {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    margin: var(--space-4) 0;
+}
+
+
+/* Figures */
+
+figure, table {
+    padding: var(--space-4) var(--space-8);
+    background-image: url("/dot.svg");
+}
+
+figure > * {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+/* Tables */
+table {
+    border-spacing: 0;
+}
+
+th {
+    text-align: left;
+    border-bottom: 2px solid var(--text);
+}
+
+/* Callouts */
+
+.custom-block {
+    padding: var(--space-4) var(--space-8);
+    background-image: url("/dot-callouts.svg");
+}
+
+.custom-block-title {
+    font-family: var(--serif);
+    font-weight: 600;
+}
+
+.custom-block a {
+    background-color: transparent;
+    color: inherit;
+    border: none;
+}
+
+.custom-block a:hover {
+    background-color: transparent;
+    color: inherit;
+    border-bottom: 2px solid var(--text);
+}
+
+/* General layouting code blocks (specific styling see code.css) */
+
+

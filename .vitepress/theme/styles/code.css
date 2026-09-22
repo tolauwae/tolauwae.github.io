@@ -52,6 +52,22 @@ pre {
     text-align: right;
 }
 
+.has-focused-lines .line:not(.has-focus),
+.has-focused-lines .line:not(.has-focus) span {
+    color: var(--subtext);
+    opacity: 0.55;
+
+}
+
+.vp-code .highlighted, .vp-code .has-focus {
+    background-color: var(--code-highlight);
+}
+
+.vp-code .highlighted::before, .vp-code .has-focus:before {
+    background-color: var(--code-highlight);
+    color: var(--subtext);
+}
+
 div[class*="language-"] {
     background-color: var(--shallow);
     border-radius: var(--space-2);
@@ -59,7 +75,7 @@ div[class*="language-"] {
 }
 
 .vp-code span[style*="--shiki-light:#D73A49"] {
-    color: #179299; /* var(--shiki-light, inherit); */
+    color: var(--teal); /* var(--shiki-light, inherit); */
 }
 
 .vp-code span[style*="--shiki-light:#6F42C1"] {

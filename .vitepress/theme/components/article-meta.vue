@@ -24,7 +24,6 @@ function formatDate(value: unknown): string {
     <div class="article__metadata-grid content-grid">
       <div class="article__metadata-content content-grid-prose-and-notes">
         <span class="subdued tags">
-          <b>{{ frontmatter.author }}</b>
           <span>{{ formatDate(frontmatter.date) }}</span>
           <AilBadge :level="frontmatter.ail" />
         </span>

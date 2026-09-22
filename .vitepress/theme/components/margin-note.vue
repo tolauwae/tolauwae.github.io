@@ -29,7 +29,7 @@ defineProps<{
   gap: var(--space-2);
   color: var(--subtext);
   font-size: var(--tiny);
-  line-height: 1.8;
+  line-height: 1.4;
 }
 
 .margin-note__number {

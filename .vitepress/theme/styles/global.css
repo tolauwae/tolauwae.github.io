@@ -35,10 +35,6 @@ pre, code {
     border: none;
 }
 
-figure {
-    margin: 0;
-}
-
 .subdued {
     color: var(--subtext);
 }

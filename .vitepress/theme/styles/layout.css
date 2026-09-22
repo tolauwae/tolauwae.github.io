@@ -30,8 +30,8 @@
   --font-size-toc-heading: 1rem;
   --font-size-resume-heading: calc(5 * var(--grid-unit));
   --font-size-title-mobile: calc(9 * var(--grid-unit));
-  --toc: calc(3 * var(--grid-unit));
-  --tiny: calc(3 * var(--grid-unit));
+  --toc: 9pt;
+  --tiny: 12pt;
   --title: calc(12 * var(--grid-unit));
 }
 

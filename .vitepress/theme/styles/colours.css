@@ -5,9 +5,16 @@
     --subtext-inverse: color-mix(in srgb, var(--text-inverse) 70%, transparent);
     --surface: #111c27;
     --navbar: #111c27;
+    --shade: #A9BACB;
     --crust: #c5d1dd;
     --lines: #D8E1EA;
     --mantle: #EBF0F5;
     --shallow: #F5F8FA;
     --highlight: #2A2D31;
+    --code-highlight: #EAF3FF;
+    --code-highlight-border: #7FAEEB;
+
+    --teal: #179299;
+    --maroon: #eba0ac;
+    --green: #a6e3a1;
 }
