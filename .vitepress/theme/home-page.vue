@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import EssayList from "./components/essay-list.vue"
 import PageHeader from "./components/page-header.vue"
+import ArrowLink from "./components/arrow-link.vue"
 </script>
 
 <template>
@@ -16,7 +17,10 @@ import PageHeader from "./components/page-header.vue"
 
     <div class="home__content prose-container">
       <section class="portrait-cell section__fullwidth">
-        <div id="resume">
+        <div
+          id="resume"
+          class="glass"
+        >
           <div>
             <h3>I build tools for understanding software.</h3>
             <p>
@@ -24,7 +28,7 @@ import PageHeader from "./components/page-header.vue"
               with a focus on making complex software easier to reason about.
             </p>
             <a
-              class="resume-button"
+              class="resume-button underline-link"
               href="/resume.pdf"
               target="_blank"
             >
@@ -55,16 +59,10 @@ import PageHeader from "./components/page-header.vue"
         <span
           id="essays-heading"
           class="section-heading"
-        ><h3>Latest Essays</h3><a
+        ><h3>Latest Essays</h3><ArrowLink
           class="home__more"
           href="/essays/"
-        >All essays <svg
-          class="thin-icon button__icon"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
-          <path d="M14 6 20 12l-6 6M4 12h16" />
-        </svg></a></span>
+        >All essays</ArrowLink></span>
         <EssayList :limit="2" />
       </section>
     </div>
@@ -78,11 +76,7 @@ import PageHeader from "./components/page-header.vue"
     align-items: center;
     gap: var(--space-8);
     color: var(--text);
-    border: 1px solid var(--lines);
-    border-radius: var(--space-2);
     padding: var(--space-8);
-    background: rgb(255 255 255 / 20%);
-    backdrop-filter: blur(5px);
 }
 
 #resume h3 {
@@ -93,7 +87,8 @@ import PageHeader from "./components/page-header.vue"
 }
 
 .resume-button {
-    position: relative;
+    --underline-thickness: 2px;
+
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
@@ -113,31 +108,9 @@ import PageHeader from "./components/page-header.vue"
     stroke-linejoin: round;
 }
 
-.thin-icon {
-  stroke-width: 1.5;
-}
-
-.resume-button::after {
-    position: absolute;
-    right: 0;
-    bottom: -2px;
-    left: 0;
-    height: 2px;
-    background: var(--text);
-    content: "";
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 180ms ease;
-}
-
 .resume-button:hover {
     background: transparent;
     color: var(--text);
-}
-
-.resume-button:hover::after,
-.resume-button:focus-visible::after {
-    transform: scaleX(1);
 }
 
 section {
@@ -174,7 +147,7 @@ section {
 
 .home__intro p {
   margin: var(--space-4) 0 0;
-  color: color-mix(in srgb, var(--text-inverse) 70%, transparent);
+  color: var(--subtext);
 }
 
 #resume p {
@@ -204,8 +177,7 @@ img.portrait {
   gap: var(--space-6);
 }
 
-.home__links a,
-.home__more {
+.home__links a {
   background: transparent;
   font-size: var(--tiny);
   border-bottom: none;
@@ -213,15 +185,8 @@ img.portrait {
 }
 
 .home__more {
-  display: inline-flex;
-  align-items: center;
   margin: auto 0;
   justify-self: end;
-  gap: var(--space-1);
-}
-
-.home__more:hover {
-  border-bottom: 1px solid var(--subtext);
 }
 
 @media (width <= 34rem) {

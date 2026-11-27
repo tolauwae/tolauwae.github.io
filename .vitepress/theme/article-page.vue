@@ -1,15 +1,57 @@
 <script setup lang="ts">
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue"
+import { useData } from "vitepress"
 import ArticleMeta from "./components/article-meta.vue"
 import PageHeader from "./components/page-header.vue"
 import TableOfContent from "./components/table-of-content.vue"
 import { useMarginNoteLayout } from "./margin-note-layout"
 
 const contentRef = useMarginNoteLayout()
+const { frontmatter, page } = useData()
+const articleRef = ref<HTMLElement | null>(null)
+const showTitle = ref(false)
+const title = computed(() => frontmatter.value.title || page.value.title)
+let titleObserver: IntersectionObserver | undefined
+
+async function observeTitle() {
+  titleObserver?.disconnect()
+  showTitle.value = false
+  await nextTick()
+  const header = articleRef.value?.querySelector(".page-header")
+  const navbar = document.querySelector(".site-nav")
+  if (!header || !navbar) return
+
+  const navbarHeight = navbar.getBoundingClientRect().height
+  titleObserver = new IntersectionObserver(([entry]) => {
+    showTitle.value = entry.boundingClientRect.bottom <= (entry.rootBounds?.top ?? navbarHeight)
+  }, { rootMargin: `-${navbarHeight}px 0px 0px 0px`, threshold: 0 })
+  titleObserver.observe(header)
+}
+
+onMounted(observeTitle)
+watch(() => page.value.relativePath, observeTitle)
+onUnmounted(() => titleObserver?.disconnect())
 </script>
 
 <template>
-  <article class="article">
+  <article
+    ref="articleRef"
+    class="article"
+    :class="{ 'article--reading': showTitle }"
+  >
     <PageHeader />
+    <div
+      class="essay-bar"
+      :class="{ 'essay-bar--visible': showTitle }"
+      aria-hidden="true"
+    >
+      <div class="essay-bar__content">
+        <span
+          class="essay-bar__title"
+          :title="title"
+        >{{ title }}</span>
+      </div>
+    </div>
     <main class="article__main">
       <ArticleMeta />
       <section
@@ -24,6 +66,67 @@ const contentRef = useMarginNoteLayout()
 </template>
 
 <style scoped>
+.article {
+  --reading-bar-height: 0px;
+}
+
+.article--reading {
+  --reading-bar-height: var(--essay-bar-height);
+}
+
+.essay-bar {
+  position: fixed;
+  inset: var(--navbar-height) 0 auto;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--essay-bar-height);
+  padding-inline: var(--space-6);
+  color: var(--text);
+  border-bottom: 1px solid var(--lines);
+  visibility: hidden;
+  opacity: 0;
+  clip-path: inset(0 0 100%);
+  pointer-events: none;
+  transition: clip-path 220ms ease, opacity 220ms ease, visibility 220ms;
+}
+
+.essay-bar--visible {
+  visibility: visible;
+  opacity: 1;
+  clip-path: inset(0);
+}
+
+.essay-bar__content {
+  width: 100%;
+  max-width: var(--page-max-width);
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.essay-bar__title {
+  display: block;
+  overflow: hidden;
+  font-family: var(--sans-serif);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (width <= 34rem) {
+  .essay-bar {
+    padding-inline: var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .essay-bar {
+    transition: none;
+  }
+}
+
 :deep(ul) {
   padding-left: var(--space-6);
 }
@@ -40,6 +143,14 @@ const contentRef = useMarginNoteLayout()
   grid-column: 1;
 }
 
+.article__body {
+  line-height: 1.5;
+}
+
+.article__body :deep(sup) {
+  line-height: 0;
+}
+
 .article__body > :deep(div) {
   min-width: 0;
 }
@@ -50,8 +161,13 @@ const contentRef = useMarginNoteLayout()
 }
 
 .article__body > :deep(div > p) {
-  text-align: justify;
-  text-justify: inter-word;
+  text-align: start;
+}
+
+.article__body > :deep(div > h2),
+.article__body > :deep(div > h3) {
+  margin-top: var(--space-10);
+  margin-bottom: var(--space-4);
 }
 .article__body :deep(.margin-notes) { margin-top: var(--space-8); }
 

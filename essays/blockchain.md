@@ -1,7 +1,7 @@
 ---
 layout: article
 title: "How to Write Your Own Blockchain"
-description: After I failed to find a good guide on how to implement a blockchain from scratch, despite an abudance of literature, I ended up writing my own.
+description: After I failed to find a good guide on how to implement a blockchain from scratch, despite an abundance of literature, I ended up writing my own.
 author: Tom Lauwaerts
 date: 2026-09-22
 language: English
@@ -23,7 +23,7 @@ The ledger is a chain of blocks each containing a number of grouped transactions
 Different nodes can append _transactions_ to this shared ledger in such a way that it is always consistently replicated, has no central coordination, and is append-only.
 As we implement our blockchain we will follow the transactions through the entire _"append"_ process.
 
-Nodes in the blockchain network can perform various classes.
+Nodes in the blockchain network can perform various roles.
 Typically nodes are differentiated into three classes; _full nodes_, _light nodes_, and _miner nodes_.
 Depending on the implementation nodes can be divided into even more variations, such as archival nodes, validator nodes, master nodes, etc.
 
@@ -35,7 +35,8 @@ This trustless constraint is essential to the idea of the blockchain.
 
 As the name suggests, light nodes are more lightweight versions of full nodes designed for speed and efficiency.
 They only keep a limited piece of the ledger, usually only the block headers.
-Block headers record the validity of a block but not the actual data, this must be provided by the full nodes.
+Block headers carry commitments to the block data, along with consensus proof or seal and authentication data that a verifier must check; they do not inherently establish validity.
+The actual transaction data must be provided by full nodes.
 This means that light nodes are not fully trustless, they are forced to trust full nodes for the transaction data.
 
 Finally, the miner nodes are responsible for validating transactions and generating new blocks for the ledger.
@@ -50,24 +51,12 @@ In our Rust implementation we only have two types of nodes, full and light.
 pub enum NodeMode { Full, Light, }
 ```
 
-Miner nodes are full nodes that also implement the `Miner` trait.
-The miner receives a candidate block whose transactions have already been selected and validated.
-Blocks with invalid transactions are rejected outright.
+Participating full nodes use the configured `Consensus` implementation.
+Its `Consensus::mine` method works on a candidate block whose transactions have already been selected and validated, preparing its consensus-specific fields.
+Blocks with invalid transactions are rejected outright, and peers must still verify the completed proposal themselves.
+Later in this post I will introduce this abstraction and show implementations for both _proof of work_ and _proof of authority_.
 
-```rust
-pub trait Miner: Send + Sync {
-    fn mine(&self,
-        candidate: Block,
-        context: &MiningContext,
-    ) -> Result<Block>;
-}
-```
-
-The `mine` functions is a general abstraction for producing validated blocks.
-It's implementation depends on the consensus algorithm used.
-Later in this post I will show how to implement both _proof of work_ and _proof of authority_.
-
-Similar to the `Miner` trait, full nodes that function as _block proposers_ implement the `BlockProposer` trait.
+Constructing candidate blocks is a separate responsibility from mining, the full nodes that function as _block proposers_ implement the `BlockProposer` trait.
 
 ```rust
 pub trait BlockProposer { /* More on this later. */ }
@@ -91,7 +80,7 @@ Since a blockchain has no central coordination mechanism, this presents a seriou
 Specifically there are many local mempools that can each have a different view of the global mempool.
 
 Blockchains permits these inconsistent views among nodes, only the ledger has to be consistent.
-This allows mempools to continuously accumulate pending transactions worrying about coordination.
+This allows mempools to continuously accumulate pending transactions without worrying about coordination.
 This in turn provides _block proposers_ a steady stream of pending transactions from which to choose when creating a new block.
 
 ### Implementation: Mempools
@@ -140,8 +129,8 @@ impl Mempool {
 ```
 
 Each node manages their mempool directly.
-How they do this is abstract into a MempoolPolicy.
-This allows dunsinane to easily add more complex policies, and benchmarking and comparing different policies.
+How they do this is abstracted into a MempoolPolicy.
+This allows dunsinane to easily add more complex policies, or benchmarking and comparing different policies.
 Any policy is responsible for defining how to handle three different aspects of the transaction's lifecycle in the mempool as shown below in [Figure](#fig-mempool-policy).
 
 <figure id="fig-mempool-policy">
@@ -153,7 +142,7 @@ Any policy is responsible for defining how to handle three different aspects of 
     <figcaption>The three responsibilities of any mempool policy.</figcaption>
 </figure>
 
-In Rust we codefy these responsibilities as three methods in the `MempoolPolicy` trait: admit, select, and maintain.
+In Rust we codefy these responsibilities as three methods in the `MempoolPolicy` trait: `admit`, `order`, and `maintain`.
 Each method receives the mempool and any additionally needed arguments.
 
 ```rust
@@ -220,7 +209,7 @@ pub struct RemoveStale {
 The `admit` method is trivial since it always returns true unless the mempool is full.
 It simply returns `!mempool.is_full()`.
 
-Similarly the `select` function is straightforward, it simply returns the length of the current mempool: `mempool.len()`.
+Similarly the `order` function is straightforward: it returns `mempool.len()` as the insertion index, appending the transaction and preserving arrival order.
 
 The `maintain` function simply calculates a cutoff timestamp based on the `max_age`, and filters out transactions beyond this cutoff.
 
@@ -284,12 +273,15 @@ This simple setup gives transactions three very important cryptographic properti
 
 <figure id="fig-transaction-props">
     <ul>
-        <li> <b>immutable:</b> after signing alteration is impossible without breaking validity</li>
-        <li> <b>proof of ownership:</b> the signature allows for a zero-knowledge proof of ownership</li>
-        <li> <b>non-repudiation:</b> ownership cannot be denied after signing</li>
+        <li> <b>integrity:</b> altering the signed transaction invalidates its signature</li>
+        <li> <b>proof of ownership:</b> a valid signature demonstrates control of the corresponding private key for the signed transaction</li>
+        <li> <b>non-repudiation:</b> the signature provides evidence linking the signed transaction to that key, assuming the private key has not been compromised</li>
     </ul>
     <figcaption>The cryptographic properties of transactions in a blockchain.</figcaption>
 </figure>
+
+Concluding that the signer owns or is authorised to spend from the claimed address also requires correctly binding the public key to that address.
+A valid signature alone does not establish that binding.
 
 In the implementation, the `Transfer` struct is pretty straightforward.[^4]
 
@@ -329,7 +321,7 @@ We will start with the construction of blocks.
 
 Let us quickly reiterate what a consensus algorithm is for exactly.
 In our distributed trustless blockchain network, there are many nodes with each their own mempool.
-While there are many mempools, there is only one valid version of the replicated ledger.
+While there are many mempools, the goal is for peers to converge on a canonical branch of the replicated ledger; technically valid competing branches can exist temporarily.
 New transactions that want to be appended to this ledger are broadcast through the network.
 Every mempool can have a slightly different view of all currently pending transactions.
 This inconsistency forms a huge problem when the ledger clearly has to remain consistent—we have a classic coordination problem.
@@ -337,10 +329,10 @@ This inconsistency forms a huge problem when the ledger clearly has to remain co
 ### The Block Proposer Election Problem
 
 In essence a blockchain resolves the coordination problem by having certain peers, called _block proposers_, create candidate blocks.
-Candidate blocks are broadcasts into the network.
-However, only one of these blocks can be the next in the chain.
-Or in other words, only one block proposer can be elected to append their candidate block to the chain.
-In literature this is often refered to as the _leader election problem_.
+Candidate blocks are broadcast into the network.
+Multiple proposals can be locally valid, even when they extend the same parent block.
+The protocol's ordering or fork-choice rule determines which branch becomes canonical, rather than validity alone selecting exactly one proposer.
+Choosing who may propose the next block is often described as the _leader election problem_.
 
 A blockchain network reaches a consensus in the leader election in a trustless way without direct coordination.
 There are many different consensus algorithm to solve the leader election problem.
@@ -362,19 +354,21 @@ To solve this problem blocks use a tailored datastructure called a _Merkle tree_
 
 A Merkle tree organises the transactions into the leaves of a tree.
 Every other node in the tree is the hash of its children, all the way to the root.
-The top hash in the root is then a unique hash that can be used to verify all the data in the leaf nodes of the tree in one go.
+The root hash commits to all the ordered transaction leaves.
+A full verifier recomputes the root from all transactions and compares it with the header's root.
+An inclusion proof instead checks one transaction's leaf-to-root path using the sibling hashes along that path; it does not validate every transaction in the block.
 
 A block then contains a header with its merkle root, the proposer's public key, and the signature of the block.
-This is nearly all the information _light nodes_ need to validate blocks.
+These fields let _light nodes_ check header-level rules and transaction inclusion proofs, but do not let them fully validate all transactions without the block data.
 Blocks are chained on the ledger so we also need to know what the previous block is, even for candidates.
 The header therefore also includes the hash of the previous block.
 
-The header includes a final _nonce_ value (**n**umber used **once**), this is a unique value that is crucial to some consensus algorithms.
-A nonce is a standard cryptographical device.
-It is a random or pseudo-random number that can only be used once.
+The header also includes a _nonce_ value.
+In proof of work, this is a mutable search input, often a counter, that miners alter to try different header hashes.
+It need not be random, globally unique, or used only once: our mining loop starts at zero for each candidate block.
 
-In some consensus algorithms such as proof of work, the nonce value is repeatedly altered.
-This means we cannot sign the header until a block is validated and selected to be appended to the blockchain.
+The proposer first finalizes the consensus-specific fields, including the nonce, then signs or seals the proposal and broadcasts it.
+In Dunsinane the signature covers the signable header fields and is then attached as authentication metadata; it does not sign itself.
 
 The full block additionally contains the list of transactions alongside the header.
 
@@ -409,15 +403,13 @@ The full block additionally contains the list of transactions alongside the head
     <div xmlns="http://www.w3.org/1999/xhtml" class="marker">data</div>
   </foreignObject>
 </svg>
-<figcaption>Block structure in Dunsinane. In red the header data that can be hashed before the block is validated and finalized, for instance in PoW. In green the header fields added after validation when signing the block.</figcaption>
+<figcaption>Block structure in Dunsinane. Red shows commitments and the nonce used in the consensus calculation. Green shows authentication metadata: the proposer's public key and a signature computed over the signable header fields once consensus-specific fields are finalized, before broadcast and peer acceptance.</figcaption>
 </figure>
 
-After reaching consensus on the next block, the proposer node signs the block's header in the same way transactions are signed by their owner.
-Not all blockchains require this step, but Dunsinane does perform it every time regardless of the deployed algorithm.
-
-The proposer's signature authenticates the signed block header.
-By recomputing the Merkle root, a full node can verify that the block's transaction list matches the root, while light nodes can use Merkle proofs to verify the inclusion of individual transactions.
-Transaction and block validity must still be checked separately.
+Dunsinane requires the proposer's signature regardless of the deployed algorithm, though not all blockchains require this step.
+On receiving the proposal, peers verify the signature or seal, commitments, transactions, and consensus rules before accepting it as a valid proposal.
+The proposer's signature authenticates the signed header; it does not establish transaction validity or network agreement.
+Acceptance as locally valid is separate from choosing the canonical branch.
 
 ### Implementation: Blocks
 
@@ -456,12 +448,12 @@ So far in the lifecycle of our transaction, they have been broadcast through a P
 At this point the transaction has been grouped into a candidate block with a load of other transactions.
 Next, the network uses it's specific consensus algorithm to choose which candidate block is appended to the chain.
 
-### The Goal: Validation
+### The Goal: Validation and Agreement
 
-No matter the specifics of a blockchain's consensus algorithm, it is in essence a race between peers to validate the next block.
-Many candidate blocks can compete in this race, and many nodes in the network can attempt to validate a block.
-In the end only one peer can win, this is the elected leader.
-Their winning block, now validated, will be appended to the ledger.
+Peers first check whether a proposal satisfies the transaction, block, and consensus rules.
+This local validity check is separate from the network's choice of a canonical branch.
+In PoW, miners can produce simultaneous valid blocks extending the same parent, creating temporary forks as different peers receive them.
+A fork-choice rule, together with propagation of blocks and continued mining, supports eventual convergence under the protocol's network and security assumptions; it does not guarantee exactly one valid winner at every height.
 
 There are many different consensus algorithms, you have probably heard of many of these; proof of work, proof of authority, proof of stake, proof of history, and so on.
 Let's look at the original to understand how they work.
@@ -476,11 +468,11 @@ It remains the consensus algorithm used by bitcoin today.
 
 In PoW leaders are elected based on computational power.
 This is where _miner_ nodes come in.
-Miner nodes attempt to validate the next block before anyone else in return for a monetary reward (in bitcoin or another cryptocurrency).
-In order to validate a candidate block a miner needs to solve a complex cryptographic puzzle, and thereby prove to other verifiers that a certain amount of computation was performed.
+Miner nodes attempt to find a valid proof for a candidate block in return for a monetary reward (in bitcoin or another cryptocurrency).
+They solve a cryptographic puzzle whose solution is cheap for peers to check but requires computational work to find on average.
 
 The cryptographic puzzle is where the _nonce_ value in the block header comes in.
-In order to win the _leader election_, a miner must provide a block with a hash that starts with a specific number of leading zeros.
+To produce a valid PoW proposal in our simplified model, a miner must provide a block with a hash that starts with at least a specific number of leading zero bits.
 This number is the network's _difficulty_ target.
 Miners try to find such a hash by tweaking the nonce value in the block header.
 In other words, mining is a race between peers to find a nonce value that meets the network's difficulty.
@@ -488,17 +480,19 @@ In other words, mining is a race between peers to find a nonce value that meets 
 Why is this proof of work?
 The proof relies on the strength of the cryptographic hash function.
 The output of such a hash function is impossible to predict, hence miners must find the satisfactory nonce value by trial and error.
-For an appriopriate difficulty, miners must guess and test billions of nonce values until one hits the winning combination.
-Providing a solution therefore presents a proof that a miner did in fact runs such vast amounts of tests.
+At a sufficiently high difficulty, miners expect to test billions of nonce values before finding a solution.
+A valid solution proves that the hash meets the target, not an exact count of attempts: a miner can get lucky.
+Peers still validate the rest of the block, and fork choice determines which valid branch they follow; receiving a block first does not make it permanently canonical.
 
 This is a simplified version.
 In Bitcoin for instance the difficulty setting works slightly differently and is automatically raised or lowered every two weeks.
-The simple version works well enough for our purposes however.
-Ignoring a few details, this is in fact precisely how PoW is implemented in Dunsinane.
+The simple version works well enough for our purposes.
+Ignoring a few details, this is precisely how PoW is implemented in Dunsinane.
 
 ### Implementation: Proof of Work
 
-Consensus in Dunsinane is modeled as a simple trait with only two functions: `validate_block` to verify the validity of a block, and `mine` to find a valid nonce.
+Consensus in Dunsinane is modeled as a simple trait with only two functions: `validate_block` to check local block validity, and `mine` to prepare consensus-specific fields, such as finding a valid PoW nonce.
+These operations do not themselves express the network's fork-choice rule.
 
 ```rust
 pub trait Consensus: Send + Sync + ConsensusRules {
@@ -544,7 +538,7 @@ Using some Rust twiddling we can easily count the leading zeros and compare it t
 
 ```rust
 impl ProofOfWork {
-    fn meets_difficulty(&self, block: &Block) -> bool {
+    fn meets_difficulty(&self, hash: &Hash) -> bool {
         hash.iter()
             .position(|&byte| byte != 0)
             .map_or(256, |i| i as u32 * 8 + hash[i].leading_zeros())
@@ -568,13 +562,14 @@ Therefore, PoA can present a good trade-off between centralisation and efficienc
 In fact it is actively used by quite a number of blockchains.
 
 In Dunsinane, the PoA algorithm is used as a simple placeholder algorithm.
-Validation relies purely on authority, so there is no leader election.
-The nonce value in every header is kept at zero, and the first candidate block is automatically selected. 
+Its non-competitive mining step keeps the nonce at zero, but this does not establish authority.
+Before accepting a proposal, peers must check that its signature or seal is valid and that its authenticated proposer belongs to the configured authority set, as well as checking the transactions and other block rules.
+Multiple valid authority proposals still require the protocol's ordering or fork-choice behavior; arrival order alone is not proof of authority.
 
 ### Implementation: Proof of Authority
 
-This means that for our Rust implementation the mining functions always succeeds.
-The entire implementation of PoA is the following simple function.
+The following function shows only the mining portion of preparing a PoA proposal for sealing: it deterministically sets the nonce to zero and succeeds.
+Proposal signing and peer verification of the signature or seal and authority-set membership are separate requirements, not implemented by this function.
 
 ```rust
 impl Consensus for ProofOfAuthority {

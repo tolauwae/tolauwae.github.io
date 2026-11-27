@@ -17,7 +17,7 @@ His solution you may ask? Regulation.
 [^2]: _[Anthropic tells investors it will be profitable for second straight quarter, FT reports](https://www.reuters.com/business/retail-consumer/anthropic-tells-investors-it-will-be-profitable-second-straight-quarter-ft-2026-09-13/)_, Reuters.
 [^3]: Dario Amodei, _[We Must Pace the Frontier](https://darioamodei.com/post/we-must-pace-the-frontier)_, personal blog.
 
-Amodei himself refers to it as _third party evaluators_, and compares it to a food inspector.
+Amodei himself refers to it as _third party evaluators_, and compares it to food inspectors.
 This entity, most likely the government, would verify if AI companies are following the best safety practices—whatever those might be.
 Amodei is not alone in this, other industry leaders such as Sam Altman and Elon Musk agree.
 As a response to these remarks many people have wondered why precisely the people controlling and developing the largest AI models in the world, are advocating for regulation of these models.
@@ -138,7 +138,7 @@ In the end, we can only guess at the real motivation of tech leaders calling for
 Without regulations on the levels of the pharma or food industries (to name a few), companies would be able to compete more easily with the large tech firms.
 In turn this competition would diminish much of the power of the big firms, since much of the feared coercion would only be possible through a cartel.
 
-[^15]: I also left out Meta. When finishing this essay, Mark Zuckerberg joined Jensen Huang in opposing slower development. Most likely because Meta lacks behind Antropic and OpenAI.
+[^15]: I also left out Meta. When finishing this essay, Mark Zuckerberg joined Jensen Huang in opposing slower development. Most likely because Meta lags behind Antropic and OpenAI.
 
 So for all those yearning for the government to take the fight to the AI companies, like Bernie Sanders with his _"Ban AI bill"_, be careful what you wish for.
 You might make yourself hostage to enormous tech companies that are _too big to fail_.

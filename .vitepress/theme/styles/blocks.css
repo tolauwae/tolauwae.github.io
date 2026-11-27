@@ -32,7 +32,9 @@ th {
 
 .custom-block {
     padding: var(--space-4) var(--space-8);
-    background-image: url("/dot-callouts.svg");
+    background-image:
+        linear-gradient(rgb(255 255 255 / 45%), rgb(255 255 255 / 45%)),
+        url("/dot-callouts.svg");
 }
 
 .custom-block-title {
@@ -44,14 +46,15 @@ th {
     background-color: transparent;
     color: inherit;
     border: none;
+    text-decoration: underline dashed;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.12em;
 }
 
 .custom-block a:hover {
     background-color: transparent;
     color: inherit;
-    border-bottom: 2px solid var(--text);
+    text-decoration-style: solid;
 }
 
 /* General layouting code blocks (specific styling see code.css) */
-
-

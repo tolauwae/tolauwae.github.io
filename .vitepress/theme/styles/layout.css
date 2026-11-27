@@ -15,7 +15,8 @@
   --space-12: calc(12 * var(--grid-unit));
   --space-16: calc(16 * var(--grid-unit));
   --space-24: calc(24 * var(--grid-unit));
-  --navbar-height: var(--space-12);
+  --navbar-height: var(--space-16);
+  --essay-bar-height: var(--space-10);
 
   /* Layout widths */
   --page-max-width: calc(62 * 4 * var(--grid-unit));

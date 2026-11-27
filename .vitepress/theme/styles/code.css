@@ -63,7 +63,7 @@ pre {
     background-color: var(--code-highlight);
 }
 
-.vp-code .highlighted::before, .vp-code .has-focus:before {
+.vp-code .highlighted::before, .vp-code .has-focus::before {
     background-color: var(--code-highlight);
     color: var(--subtext);
 }

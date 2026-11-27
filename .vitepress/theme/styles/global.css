@@ -11,6 +11,40 @@
 html {
     font-family: var(--serif);
     font-variant-ligatures: common-ligatures;
+    scroll-padding-top: calc(var(--navbar-height) + var(--essay-bar-height) + var(--space-6));
+}
+
+.glass {
+    background: var(--glass-background, rgb(255 255 255 / 20%));
+    backdrop-filter: blur(5px);
+    border: 1px solid var(--lines);
+    border-radius: var(--space-2);
+}
+
+.glass--navigation {
+    --glass-background: color-mix(in srgb, var(--shallow) 72%, transparent);
+
+    backdrop-filter: blur(16px);
+    border-width: 0 0 1px;
+    border-radius: 0;
+}
+
+.patterned-surface {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--shallow);
+    background-image: linear-gradient(115deg, var(--shallow) 35%, var(--mantle));
+}
+
+.patterned-surface::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: url("/dot-callouts.svg");
+    mask-image: linear-gradient(to top, black, transparent 85%);
+    opacity: 0.65;
+    pointer-events: none;
+    content: "";
 }
 
 body {
@@ -54,6 +88,32 @@ a:hover {
     background-color: var(--lines);
     border-bottom-style: solid;
     cursor: pointer;
+}
+
+.underline-link {
+    position: relative;
+}
+
+.underline-link::after {
+    position: absolute;
+    bottom: var(--underline-bottom, -2px);
+    left: 0;
+    width: 0;
+    height: var(--underline-thickness, 1px);
+    background: currentcolor;
+    content: "";
+    transition: width 180ms ease;
+}
+
+.underline-link:hover::after,
+.underline-link:focus-visible::after {
+    width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .underline-link::after {
+        transition: none;
+    }
 }
 
 .section-heading {

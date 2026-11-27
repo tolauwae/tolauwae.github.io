@@ -23,7 +23,8 @@ const normalizedLevel = computed(() => {
       target="_blank"
       href="https://danielmiessler.com/blog/ai-influence-level-ail"
     >
-      AIL <b>{{ level }}</b>
+      <span class="ail-badge__label">AIL</span>
+      <b>{{ level }}</b>
       <svg
         v-for="marker in 5"
         :key="marker"
@@ -43,7 +44,7 @@ const normalizedLevel = computed(() => {
         class="ail-badge__tooltip"
         role="tooltip"
       >
-        AI Influence Level (AIL) v1.1
+        AI Influence Level (AIL) v2.0
       </span>
     </a>
   </span>
@@ -59,8 +60,19 @@ const normalizedLevel = computed(() => {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  padding: 0 var(--space-1);
+  padding: 0 var(--space-1) 0 0;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  border: 1px solid var(--lines);
   border-radius: var(--space-1);
+}
+
+.ail-badge__label {
+  align-self: stretch;
+  padding-inline: var(--space-1);
+  background-color: var(--mantle);
+  border-start-start-radius: inherit;
+  border-end-start-radius: inherit;
 }
 
 .ail-badge__marker {
@@ -96,12 +108,10 @@ const normalizedLevel = computed(() => {
 .hide-link {
     color: inherit;
     background: inherit;
-    border: none;
 }
 
 .ail-badge:hover,
 .ail-badge:focus-visible {
-  background-color: var(--mantle);
   outline: none;
 }
 

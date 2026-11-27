@@ -1,9 +1,12 @@
 @media print {
-  .site-nav {
+  .site-nav,
+  .navigation-surface,
+  .essay-bar {
     display: none !important;
   }
 
-  .site-footer {
+  .site-footer,
+  .footer-banner {
     display: none !important;
   }
 
