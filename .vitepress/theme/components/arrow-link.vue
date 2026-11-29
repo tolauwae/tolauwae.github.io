@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import ArrowIcon from "./arrow-icon.vue"
+
 defineProps<{ href: string }>()
 </script>
 
@@ -8,12 +10,7 @@ defineProps<{ href: string }>()
     :href="href"
   >
     <slot />
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-    >
-      <path d="M14 6 20 12l-6 6M4 12h16" />
-    </svg>
+    <ArrowIcon />
   </a>
 </template>
 
@@ -35,13 +32,6 @@ defineProps<{ href: string }>()
   text-decoration: none;
 }
 
-svg {
-  width: 1.1em;
-  height: 1.1em;
-  fill: none;
-  stroke: currentcolor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+.arrow-link.view-all-link { font-family: var(--sans-serif); }
+
 </style>

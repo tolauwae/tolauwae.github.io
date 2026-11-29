@@ -5,8 +5,11 @@ import EssayList from "./components/essay-list.vue"
 
 <template>
   <section class="overview">
-    <PageHeader variant="overview" />
-    <main class="overview__content prose-container">
+    <PageHeader
+      variant="overview"
+      wide
+    />
+    <main class="overview__content page-container">
       <h3>All Essays</h3>
       <EssayList />
     </main>
@@ -17,7 +20,6 @@ import EssayList from "./components/essay-list.vue"
 h3 {
   padding: var(--space-2) 0;
   border-bottom: 2px solid var(--text);
-  border-top: 1px solid var(--lines);
 }
 
 .overview__content {

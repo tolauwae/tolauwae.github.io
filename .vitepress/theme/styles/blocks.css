@@ -8,8 +8,46 @@ figure, .custom-block, div.vp-adaptive-theme, table {
 
 /* Figures */
 
+.entry-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.entry-list li { border-bottom: 1px solid var(--lines); }
+
+.entry-list a {
+    display: grid;
+    gap: var(--space-2) var(--space-4);
+    padding: var(--space-6) 0;
+    background: transparent;
+    border-bottom: 0;
+}
+
+.entry-list__meta {
+    grid-row: span 2;
+    display: flex;
+    gap: var(--space-4);
+    color: var(--subtext);
+    font-size: var(--tiny);
+}
+
+.entry-list__title {
+    font-family: var(--serif);
+    font-weight: bold;
+    color: var(--text);
+}
+
+.entry-list__description {
+    color: var(--subtext);
+    font-size: var(--tiny);
+}
+
 figure, table {
     padding: var(--space-4) var(--space-8);
+}
+
+figure, table, .figure-texture {
     background-image: url("/dot.svg");
 }
 
@@ -59,6 +97,8 @@ th {
     border-bottom-style: none;
     text-decoration-style: solid;
 }
+
+.entry-list a:hover { background: transparent; }
 
 /* General layouting code blocks (specific styling see code.css) */
 

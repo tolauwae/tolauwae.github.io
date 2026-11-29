@@ -73,6 +73,16 @@
   padding-left: var(--space-4);
 }
 
+.page-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: var(--space-4);
+  padding-left: var(--space-4);
+}
+
 @media (width <= 62rem) {
   .content-grid {
     --margin-note-layout: normal-flow;

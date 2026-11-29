@@ -5,8 +5,11 @@ import PresentationList from "./components/presentation-list.vue"
 
 <template>
   <section>
-    <PageHeader variant="overview" />
-    <div class="presentations-overview prose-container">
+    <PageHeader
+      variant="overview"
+      wide
+    />
+    <div class="presentations-overview page-container">
       <PresentationList />
     </div>
   </section>

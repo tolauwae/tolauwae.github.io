@@ -1,25 +1,26 @@
 <script setup lang="ts">
-import {computed} from "vue"
 import {data as presentations} from "../../../presentations.data"
 
-const props = defineProps<{limit?: number}>()
-const visiblePresentations = computed(() => props.limit ? presentations.slice(0, props.limit) : presentations)
+const formatDate = (date: unknown) => new Intl.DateTimeFormat("en-US", {
+  day: "2-digit", month: "short", year: "numeric", timeZone: "UTC",
+}).format(new Date(String(date)))
 </script>
 
 <template>
   <ul
-    v-if="visiblePresentations.length"
+    v-if="presentations.length"
     class="presentation-list"
   >
     <li
-      v-for="presentation in visiblePresentations"
+      v-for="(presentation, index) in presentations"
       :key="presentation.url"
+      :class="{ 'figure-texture': index % 2 === 1 }"
     >
       <a
-        class="presentation-card"
+        class="presentation-list__link fade-item"
         :href="presentation.url"
       >
-        <div class="presentation-card__image">
+        <span class="presentation-list__image">
           <img
             v-if="presentation.frontmatter.image"
             :src="presentation.frontmatter.image"
@@ -30,16 +31,13 @@ const visiblePresentations = computed(() => props.limit ? presentations.slice(0,
             v-else
             aria-hidden="true"
           >Presentation</span>
-        </div>
-        <span class="presentation-card__body">
-          <span class="presentation-card__title">{{ presentation.frontmatter.title }}</span>
-          <svg
-            class="presentation-card__arrow"
-            viewBox="0 0 16 16"
-            aria-hidden="true"
-          >
-            <path d="M3 3 13 13M5 13h8V5" />
-          </svg>
+        </span>
+        <span class="presentation-list__content fade-item__content">
+          <span class="presentation-list__meta">
+            <span>{{ presentation.frontmatter.venue }}</span>
+            <span>{{ formatDate(presentation.frontmatter.date) }}</span>
+          </span>
+          <span class="presentation-list__title">{{ presentation.frontmatter.title }}</span>
         </span>
       </a>
     </li>
@@ -54,109 +52,100 @@ const visiblePresentations = computed(() => props.limit ? presentations.slice(0,
 
 <style scoped>
 .presentation-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-6);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.presentation-card {
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-  width: 100%;
-  color: var(--text);
-  background: white;
-  border: 2px solid var(--text);
+.presentation-list li {
+  position: relative;
+  isolation: isolate;
 }
 
-.presentation-list li { display: flex; }
+.presentation-list .figure-texture::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  content: "";
+  transition: opacity 180ms ease;
+}
 
-.presentation-card:hover { background: white; }
+.presentation-list .figure-texture:is(:hover, :focus-within)::before { opacity: 0.5; }
 
-.presentation-card:focus-visible {
+.presentation-list__link {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--space-6);
+  align-items: start;
+  padding: var(--space-8);
+  color: var(--text);
+  background: transparent;
+  border: 0;
+}
+
+.presentation-list__link:hover { background: transparent; }
+
+.presentation-list__link:focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 4px;
 }
 
-.presentation-card__image {
-  position: relative;
+.presentation-list__image {
   display: grid;
-  box-sizing: border-box;
-  flex-shrink: 0;
-  width: 100%;
   place-items: center;
   overflow: hidden;
   aspect-ratio: 16 / 9;
   color: var(--subtext);
   background: var(--mantle);
-  border-bottom: 2px solid var(--text);
 }
 
-.presentation-card__image img {
-  position: absolute;
-  inset: 0;
+.presentation-list__image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center bottom;
 }
 
-.presentation-card__body {
+.presentation-list__content {
   display: flex;
   flex-direction: column;
-  flex: 1;
   align-items: flex-start;
-  gap: var(--space-4);
-  min-height: 7rem;
-  padding: var(--space-5);
+  gap: var(--space-2);
+  min-width: 0;
 }
 
-.presentation-card__title {
+.presentation-list__empty {
+  color: var(--subtext);
+  font-size: var(--tiny);
+}
+
+.presentation-list__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  color: var(--subtext);
+  font-family: var(--sans-serif);
+  font-size: 0.875rem;
+}
+
+.presentation-list__title {
   font-family: var(--serif);
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   font-weight: bold;
   line-height: 1.15;
 }
 
-.presentation-card__arrow {
-  align-self: flex-end;
-  width: 1rem;
-  height: 1rem;
-  margin-top: auto;
-  color: var(--text);
-  fill: none;
-  stroke: currentcolor;
-  stroke-width: 1;
-  transition: transform 220ms ease;
-}
-
-.presentation-card:is(:hover, :focus-visible) .presentation-card__arrow {
-  transform: translate(3px, 3px);
-}
-
-.presentation-card:hover .presentation-card__title {
-  text-decoration: underline;
-}
-
-.presentation-list__empty {
-  padding: var(--space-4) 0;
-  color: var(--subtext);
-}
-
 @media (width <= 34rem) {
-  .presentation-list { grid-template-columns: 1fr; }
+  .presentation-list__link {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    padding: var(--space-5);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .presentation-card__arrow {
-    transition: none;
-  }
-
-  .presentation-card:is(:hover, :focus-visible) .presentation-card__arrow {
-    transform: none;
-  }
+  .presentation-list .figure-texture::before { transition: none; }
 }
 </style>

@@ -1,6 +1,6 @@
 <template>
   <footer class="site-footer patterned-surface">
-    <div class="site-footer__content prose-container">
+    <div class="site-footer__content page-container">
       <div class="site-footer__group site-footer__contact">
         <h2>Contact</h2>
 

@@ -2,8 +2,9 @@
 import {computed} from "vue"
 import {useData} from "vitepress"
 
-const props = withDefaults(defineProps<{variant?: "article" | "overview"}>(), {
+const props = withDefaults(defineProps<{variant?: "article" | "overview", wide?: boolean}>(), {
   variant: "article",
+  wide: false,
 })
 const {frontmatter, page} = useData()
 const pathParts = computed(() => page.value.relativePath.split("/"))
@@ -20,7 +21,7 @@ const title = computed(() => frontmatter.value.title || sectionName.value)
   >
     <div
       class="page-header__grid"
-      :class="isOverview ? 'prose-container' : 'content-grid'"
+      :class="isOverview ? (wide ? 'page-container' : 'prose-container') : 'content-grid'"
     >
       <div
         class="page-header__content"
@@ -43,6 +44,7 @@ const title = computed(() => frontmatter.value.title || sectionName.value)
 .page-header {
   overflow: hidden;
   color: var(--text);
+  background: var(--mantle);
 }
 
 .page-header__grid {

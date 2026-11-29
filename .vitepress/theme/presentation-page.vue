@@ -29,17 +29,32 @@ const formatDate = (date: unknown) => new Intl.DateTimeFormat("en-GB", {
       </template>
     </PageHeader>
     <div class="presentation content-grid">
-      <img
+      <a
         v-if="frontmatter.image"
-        class="presentation__image"
-        :src="frontmatter.image"
-        :alt="`Title slide for ${frontmatter.title}`"
+        class="presentation__image-link"
+        :href="frontmatter.slides"
+        :aria-label="`Open online presentation: ${frontmatter.title}`"
       >
+        <img
+          class="presentation__image"
+          :src="frontmatter.image"
+          :alt="`Title slide for ${frontmatter.title}`"
+        >
+      </a>
       <dl class="presentation__facts">
-        <div><dt>Venue</dt><dd>{{ frontmatter.venue }}</dd></div>
+        <div><dt>Venue</dt><dd>{{ [frontmatter.venue, frontmatter.city].filter(Boolean).join(', ') }}</dd></div>
         <div><dt>Date</dt><dd>{{ formatDate(frontmatter.date) }}</dd></div>
         <div v-if="frontmatter.paper">
-          <dt>Paper</dt><dd><a :href="frontmatter.paper">{{ frontmatter.paperTitle || 'Read the paper' }} ↗</a></dd>
+          <dt>Paper</dt>
+          <dd>
+            <a
+              class="presentation__publisher underline-link"
+              :href="frontmatter.paper"
+            >Publisher website <svg
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+            ><path d="M4 12 12 4M4 4h8v8" /></svg></a>
+          </dd>
         </div>
         <div v-if="frontmatter.proceedings">
           <dt>Proceedings</dt><dd><a :href="frontmatter.proceedings">{{ frontmatter.proceedingsTitle || 'View proceedings' }} ↗</a></dd>
@@ -84,7 +99,8 @@ const formatDate = (date: unknown) => new Intl.DateTimeFormat("en-GB", {
 
 .presentation__slides:hover { background: transparent; }
 
-.presentation__slides svg {
+.presentation__slides svg,
+.presentation__facts svg {
   width: 0.875rem;
   height: 0.875rem;
   fill: none;
@@ -94,15 +110,34 @@ const formatDate = (date: unknown) => new Intl.DateTimeFormat("en-GB", {
   stroke-linejoin: round;
 }
 
-.presentation__image {
+.presentation__facts svg { vertical-align: -0.1em; }
+
+.presentation__image-link {
   grid-column: 2;
   grid-row: 1;
+  display: block;
+  align-self: start;
+  background: transparent;
+  border: 0;
+}
+
+.presentation__image-link:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+.presentation__image {
   display: block;
   box-sizing: border-box;
   width: 100%;
   height: auto;
   border-radius: var(--space-2);
   box-shadow: 0 2px 10px rgb(17 28 39 / 12%);
+  transition: transform 220ms ease;
+}
+
+.presentation__image-link:is(:hover, :focus-visible) .presentation__image {
+  transform: scale(1.02);
 }
 
 .presentation__facts {
@@ -110,24 +145,36 @@ const formatDate = (date: unknown) => new Intl.DateTimeFormat("en-GB", {
   grid-row: 1;
   align-self: start;
   margin: 0 0 0 var(--space-6);
-  font-size: var(--tiny);
-  border-top: 1px solid var(--lines);
+  font-family: var(--sans-serif);
+  font-size: 0.875rem;
 }
 
 .presentation__facts div {
   display: grid;
-  gap: var(--space-1);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-4);
   padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--lines);
+  border-top: 1px solid var(--lines);
 }
 
-.presentation__facts dt { color: var(--subtext); }
+.presentation__facts dt { color: var(--text); }
 
 .presentation__facts dd {
   min-width: 0;
   margin: 0;
+  color: var(--subtext);
   overflow-wrap: anywhere;
 }
+
+.presentation__facts a {
+  color: inherit;
+  background: transparent;
+  border-bottom: 1px solid currentcolor;
+}
+
+.presentation__facts a:hover { color: var(--text); }
+
+.presentation__facts .presentation__publisher { border: 0; }
 
 .presentation__abstract {
   grid-column: 2;
@@ -147,7 +194,7 @@ const formatDate = (date: unknown) => new Intl.DateTimeFormat("en-GB", {
 }
 
 @media (width <= 62rem) {
-  .presentation__image,
+  .presentation__image-link,
   .presentation__facts,
   .presentation__abstract {
     grid-column: 1;
@@ -160,16 +207,13 @@ const formatDate = (date: unknown) => new Intl.DateTimeFormat("en-GB", {
 
   .presentation__abstract { grid-row: 3; }
 
-  .presentation__facts div {
-    grid-template-columns: 8rem 1fr;
-    gap: var(--space-4);
-  }
 }
 
-@media (width <= 34rem) {
-  .presentation__facts div {
-    grid-template-columns: 1fr;
-    gap: var(--space-1);
+@media (prefers-reduced-motion: reduce) {
+  .presentation__image { transition: none; }
+
+  .presentation__image-link:is(:hover, :focus-visible) .presentation__image {
+    transform: none;
   }
 }
 </style>

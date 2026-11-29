@@ -78,6 +78,14 @@ pre, code {
     color: var(--subtext);
 }
 
+.fade-item__content { transition: opacity 180ms ease; }
+
+.fade-item:is(:hover, :focus-visible) .fade-item__content { opacity: 0.5; }
+
+@media (prefers-reduced-motion: reduce) {
+    .fade-item__content { transition: none; }
+}
+
 p {
     margin: 0 0 var(--space-4);
 }
@@ -127,7 +135,6 @@ a:hover {
     margin: 0 0 var(--space-4);
     padding: var(--space-2) 0;
     border-bottom: 2px solid var(--text);
-    border-top: 1px solid var(--lines);
     font-size: var(--font-size-section-heading);
   }
 

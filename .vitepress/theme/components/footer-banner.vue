@@ -36,7 +36,7 @@ const recommendations = computed(() => {
     aria-labelledby="footer-banner-title"
   >
     <div
-      class="footer-banner__content prose-container"
+      class="footer-banner__content page-container"
       :class="{ 'footer-banner__content--home': variant === 'home' }"
     >
       <template v-if="variant === 'home'">
@@ -98,8 +98,12 @@ const recommendations = computed(() => {
               </a>
             </li>
           </ul>
-          <ArrowLink href="/essays/">
-            All essays
+          <ArrowLink
+            class="view-all-link"
+            href="/essays/"
+            aria-label="View all essays"
+          >
+            View all
           </ArrowLink>
         </div>
       </template>
@@ -134,7 +138,10 @@ h2 {
 .footer-banner__content--home {
   grid-template-columns: minmax(0, 1fr) 15rem;
   align-items: center;
+  gap: var(--space-12);
 }
+
+.footer-banner__content--home h2 { font-family: var(--sans-serif); }
 
 p {
   color: var(--subtext);
@@ -147,7 +154,7 @@ p {
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-6);
-  padding-left: var(--space-6);
+  padding-left: var(--space-10);
   border-left: 1px solid var(--lines);
 }
 

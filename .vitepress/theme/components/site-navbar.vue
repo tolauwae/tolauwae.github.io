@@ -37,7 +37,7 @@ const isPresentation = computed(() => page.value.relativePath.startsWith("presen
           aria-hidden="true"
         />
         <a
-          class="site-nav__cv"
+          class="site-nav__link site-nav__cv underline-link"
           href="/resume.pdf"
           target="_blank"
           rel="noopener"
@@ -107,7 +107,6 @@ const isPresentation = computed(() => page.value.relativePath.startsWith("presen
 }
 
 .site-nav__name {
-  font-family: var(--serif);
   font-size: 1.6rem;
   font-weight: 700;
   line-height: 1;
@@ -139,22 +138,7 @@ const isPresentation = computed(() => page.value.relativePath.startsWith("presen
 }
 
 .site-nav .site-nav__cv {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   gap: var(--space-2);
-  box-sizing: border-box;
-  min-width: var(--space-16);
-  min-height: var(--space-8);
-  padding: 0 var(--space-4);
-  line-height: 1;
-  background: var(--mantle);
-  border-radius: var(--space-1);
-  transition: background-color 180ms ease;
-}
-
-.site-nav .site-nav__cv:hover {
-  background: var(--lines);
 }
 
 .site-nav__arrow {
@@ -187,14 +171,5 @@ const isPresentation = computed(() => page.value.relativePath.startsWith("presen
     display: none;
   }
 
-  .site-nav .site-nav__cv {
-    padding-inline: var(--space-3);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .site-nav .site-nav__cv {
-    transition: none;
-  }
 }
 </style>
