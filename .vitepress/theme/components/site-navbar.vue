@@ -5,6 +5,7 @@ import { useData } from "vitepress"
 const { page } = useData()
 const isHome = computed(() => page.value.relativePath === "index.md")
 const isEssayIndex = computed(() => page.value.relativePath === "essays/index.md")
+const isPresentation = computed(() => page.value.relativePath.startsWith("presentations/"))
 </script>
 
 <template>
@@ -26,6 +27,11 @@ const isEssayIndex = computed(() => page.value.relativePath === "essays/index.md
           href="/essays/"
           :aria-current="isEssayIndex ? 'page' : undefined"
         >Essays</a>
+        <a
+          class="site-nav__link underline-link"
+          href="/presentations/"
+          :aria-current="isPresentation ? 'page' : undefined"
+        >Presentations</a>
         <span
           class="site-nav__divider"
           aria-hidden="true"

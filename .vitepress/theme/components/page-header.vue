@@ -26,6 +26,7 @@ const title = computed(() => frontmatter.value.title || sectionName.value)
         class="page-header__content"
         :class="{ 'content-grid-prose': !isOverview }"
       >
+        <slot name="before-title" />
         <slot>
           <span class="page-header-label">{{ frontmatter.language }}</span>
           <h1>{{ title }}</h1>

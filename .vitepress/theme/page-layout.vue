@@ -8,6 +8,8 @@ import ArticlePage from './article-page.vue'
 import HomePage from './home-page.vue'
 import OverviewPage from './overview-page.vue'
 import PageHeader from './components/page-header.vue'
+import PresentationPage from './presentation-page.vue'
+import PresentationsOverview from './presentations-overview.vue'
 
 // https://vitepress.dev/reference/runtime-api#usedata
 const {frontmatter, page} = useData()
@@ -30,6 +32,8 @@ const footerBanner = computed(() => {
 
     <main>
       <HomePage v-if="frontmatter.home" />
+      <PresentationsOverview v-else-if="page.relativePath === 'presentations/index.md'" />
+      <PresentationPage v-else-if="frontmatter.layout === 'presentation'" />
       <div v-else-if="page.relativePath.endsWith('/index.md')">
         <OverviewPage />
       </div>

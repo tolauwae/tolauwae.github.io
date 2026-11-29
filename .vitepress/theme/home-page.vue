@@ -2,6 +2,7 @@
 import EssayList from "./components/essay-list.vue"
 import PageHeader from "./components/page-header.vue"
 import ArrowLink from "./components/arrow-link.vue"
+import PresentationList from "./components/presentation-list.vue"
 </script>
 
 <template>
@@ -64,6 +65,19 @@ import ArrowLink from "./components/arrow-link.vue"
           href="/essays/"
         >All essays</ArrowLink></span>
         <EssayList :limit="2" />
+      </section>
+      <section
+        class="home__section section__fullwidth"
+        aria-labelledby="presentations-heading"
+      >
+        <span
+          id="presentations-heading"
+          class="section-heading"
+        ><h3>Latest Presentations</h3><ArrowLink
+          class="home__more"
+          href="/presentations/"
+        >All presentations</ArrowLink></span>
+        <PresentationList :limit="2" />
       </section>
     </div>
   </section>

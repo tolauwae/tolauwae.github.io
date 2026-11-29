@@ -24,7 +24,7 @@ Different nodes can append _transactions_ to this shared ledger in such a way th
 As we implement our blockchain we will follow the transactions through the entire _"append"_ process.
 
 Nodes in the blockchain network can perform various roles.
-Typically nodes are differentiated into three classes; _full nodes_, _light nodes_, and _miner nodes_.
+Typically, nodes are differentiated into three classes; _full nodes_, _light nodes_, and _miner nodes_.
 Depending on the implementation nodes can be divided into even more variations, such as archival nodes, validator nodes, master nodes, etc.
 
 Full nodes are critical to the blockchain algorithm.
