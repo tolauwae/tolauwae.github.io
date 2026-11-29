@@ -43,7 +43,7 @@ Finally, the miner nodes are responsible for validating transactions and generat
 These nodes perform the work in the _proof of work_ consensus algorithm.
 In order to validate and mine these nodes also need to keep a full copy of the ledger, so they are full nodes with additional capabilities.
 
-### Implementation: nodes
+### Implementation: nodes {.collapsible}
 
 In our Rust implementation we only have two types of nodes, full and light.
 
@@ -75,6 +75,8 @@ To avoid confusion, we will refer to this as the _global mempool_.
 
 [^2]: The _mempool_ is short for the _memory pool_.
 
+### Memory pools
+
 Remember we are working with an asynchronous network, and nodes need to broadcast new transactions through this network.
 Since a blockchain has no central coordination mechanism, this presents a serious coordination challenge.
 Specifically there are many local mempools that can each have a different view of the global mempool.
@@ -83,7 +85,19 @@ Blockchains permits these inconsistent views among nodes, only the ledger has to
 This allows mempools to continuously accumulate pending transactions without worrying about coordination.
 This in turn provides _block proposers_ a steady stream of pending transactions from which to choose when creating a new block.
 
-### Implementation: Mempools
+How nodes manage the life cycle of their own mempool is important when implementing a blockchain.
+I have found that three responsibilities are sufficient to implement a workable _mempool policy_.
+
+<figure id="fig-mempool-policy">
+    <ul>
+        <li> <b>admittance:</b> whether to admit transactions to the mempool</li>
+        <li> <b>ordering:</b> in what order to add new transactions to the mempool</li>
+        <li> <b>maintainance:</b> how to reduce the mempool size</li>
+    </ul>
+    <figcaption>The three responsibilities of any mempool policy.</figcaption>
+</figure>
+
+### Implementation: Mempools {.collapsible}
 
 ::: info TL;DR
 To implement mempools you need to maintain a list of transactions and define how to deal with _admittance_, _transaction order_, and _pool maintainance_ (see [Figure](#fig-mempool-policy)).
@@ -129,18 +143,8 @@ impl Mempool {
 ```
 
 Each node manages their mempool directly.
-How they do this is abstracted into a MempoolPolicy.
+How they do this is abstracted into a MempoolPolicy, which corresponds to the responsiblities outlined in [Figure](#fig-mempool-policy).
 This allows dunsinane to easily add more complex policies, or benchmarking and comparing different policies.
-Any policy is responsible for defining how to handle three different aspects of the transaction's lifecycle in the mempool as shown below in [Figure](#fig-mempool-policy).
-
-<figure id="fig-mempool-policy">
-    <ul>
-        <li> <b>admittance:</b> whether to admit transactions to the mempool</li>
-        <li> <b>ordering:</b> in what order to add new transactions to the mempool</li>
-        <li> <b>maintainance:</b> how to reduce the mempool size</li>
-    </ul>
-    <figcaption>The three responsibilities of any mempool policy.</figcaption>
-</figure>
 
 In Rust we codefy these responsibilities as three methods in the `MempoolPolicy` trait: `admit`, `order`, and `maintain`.
 Each method receives the mempool and any additionally needed arguments.
@@ -192,7 +196,7 @@ self.mempool.insert(
 As you can see, the managing of the mempool in a node is decoupled from the policy.
 This allows us to easily change or extend the policy without needing to touch the node's internal code.
 
-### Implementation: Remove Stale Policy
+### Implementation: Remove Stale Policy {.collapsible}
 
 Now as an example, the simplest mempool policy is to simply accept all incoming transactions, keep transactions in the order they arrive, and remove stale transactions.
 In Dunsinane this looks as follows.
@@ -237,7 +241,7 @@ impl MempoolPolicy for RemoveStale {
 As you can imagine, the mempool policy can greatly impact the performance of a blockchain.
 More on this at the end of this article.
 
-### Implementation: Transactions
+### Implementation: Transactions {.collapsible}
 
 Now in all of this we have left out the details for transactions.
 Classically, transactions in blockchains are transfers of value between accounts.
@@ -411,7 +415,7 @@ On receiving the proposal, peers verify the signature or seal, commitments, tran
 The proposer's signature authenticates the signed header; it does not establish transaction validity or network agreement.
 Acceptance as locally valid is separate from choosing the canonical branch.
 
-### Implementation: Blocks
+### Implementation: Blocks {.collapsible}
 
 The implementation of blocks in Dunsinane is straightforward.
 The struct implements exactly the structure shown in [Figure](#fig-block-structure).
@@ -444,7 +448,7 @@ impl Block {
 
 ## The Engine: the Consensus Algorithm
 
-So far in the lifecycle of our transaction, they have been broadcast through a P2P network where they waited in mempools to be selected by _block proposer_ nodes.
+So far in the life cycle of our transaction, they have been broadcast through a P2P network where they waited in mempools to be selected by _block proposer_ nodes.
 At this point the transaction has been grouped into a candidate block with a load of other transactions.
 Next, the network uses it's specific consensus algorithm to choose which candidate block is appended to the chain.
 
@@ -489,7 +493,7 @@ In Bitcoin for instance the difficulty setting works slightly differently and is
 The simple version works well enough for our purposes.
 Ignoring a few details, this is precisely how PoW is implemented in Dunsinane.
 
-### Implementation: Proof of Work
+### Implementation: Proof of Work {.collapsible}
 
 Consensus in Dunsinane is modeled as a simple trait with only two functions: `validate_block` to check local block validity, and `mine` to prepare consensus-specific fields, such as finding a valid PoW nonce.
 These operations do not themselves express the network's fork-choice rule.
@@ -566,7 +570,7 @@ Its non-competitive mining step keeps the nonce at zero, but this does not estab
 Before accepting a proposal, peers must check that its signature or seal is valid and that its authenticated proposer belongs to the configured authority set, as well as checking the transactions and other block rules.
 Multiple valid authority proposals still require the protocol's ordering or fork-choice behavior; arrival order alone is not proof of authority.
 
-### Implementation: Proof of Authority
+### Implementation: Proof of Authority {.collapsible}
 
 The following function shows only the mining portion of preparing a PoA proposal for sealing: it deterministically sets the nonce to zero and succeeds.
 Proposal signing and peer verification of the signature or seal and authority-set membership are separate requirements, not implemented by this function.

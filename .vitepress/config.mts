@@ -1,6 +1,7 @@
 import { defineConfig } from 'vitepress'
 import figureReferences from './markdown/figure-references'
 import marginNotes from './markdown/margin-notes'
+import collapsibleSections from './markdown/collapsible-sections'
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -11,6 +12,7 @@ export default defineConfig({
     config(md) {
       md.use(figureReferences)
       md.use(marginNotes)
+      md.use(collapsibleSections)
     },
   },
 })

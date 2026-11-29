@@ -30,12 +30,14 @@ th {
 
 /* Callouts */
 
-.custom-block {
-    padding: var(--space-4) var(--space-8);
+.custom-block,
+:where(.article__body .essay-disclosure__summary) {
     background-image:
         linear-gradient(rgb(255 255 255 / 45%), rgb(255 255 255 / 45%)),
         url("/dot-callouts.svg");
 }
+
+.custom-block { padding: var(--space-4) var(--space-8); }
 
 .custom-block-title {
     font-family: var(--serif);
@@ -59,3 +61,116 @@ th {
 }
 
 /* General layouting code blocks (specific styling see code.css) */
+
+.article__body .essay-disclosure {
+    max-width: var(--content-max-width);
+    min-width: 0;
+}
+
+.article__body .essay-disclosure__summary {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    box-sizing: border-box;
+    padding: 0;
+    margin: var(--space-10) 0 var(--space-4);
+    cursor: pointer;
+    list-style: none;
+    transition: padding 240ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.article__body .essay-disclosure__summary::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background-color: var(--text-inverse);
+    content: "";
+    opacity: 1;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+}
+
+.article__body .essay-disclosure__summary::-webkit-details-marker { display: none; }
+
+.article__body .essay-disclosure__summary:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+
+.article__body .essay-disclosure > .essay-disclosure__summary > :is(h2, h3, h4, h5, h6) {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.article__body .essay-disclosure__action {
+    flex-shrink: 0;
+    color: var(--subtext);
+    font-family: var(--sans-serif);
+    font-size: 0.875rem;
+    white-space: nowrap;
+    transition: color 180ms ease;
+}
+
+.article__body .essay-disclosure__summary:hover .essay-disclosure__action::after,
+.article__body .essay-disclosure__summary:focus-visible .essay-disclosure__action::after {
+    width: 100%;
+}
+
+.article__body .essay-disclosure__summary:hover .essay-disclosure__action,
+.article__body .essay-disclosure__summary:focus-visible .essay-disclosure__action {
+    color: var(--text);
+}
+
+.article__body .essay-disclosure:not([open]) > .essay-disclosure__summary { padding: var(--space-4) var(--space-8); }
+.article__body .essay-disclosure:not([open]) > .essay-disclosure__summary::before { opacity: 0; }
+
+.article__body .essay-disclosure__hide { display: none; }
+.article__body .essay-disclosure[open] > .essay-disclosure__summary .essay-disclosure__hint { display: none; }
+.article__body .essay-disclosure[open] > .essay-disclosure__summary .essay-disclosure__hide { display: inline; }
+
+.article__body .essay-disclosure[open] > .essay-disclosure__body {
+    animation: essay-disclosure-reveal 200ms ease-out;
+}
+
+@keyframes essay-disclosure-reveal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes margin-note-reveal {
+    from {
+        opacity: 0;
+        transform: translateX(0.75rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media screen and (width > 62rem) and (prefers-reduced-motion: no-preference) {
+    .article__body .margin-note-group--revealed {
+        animation: margin-note-reveal 280ms cubic-bezier(0.2, 0.7, 0.3, 1);
+    }
+}
+
+@media (width <= 34rem) {
+    .article__body .essay-disclosure:not([open]) > .essay-disclosure__summary {
+        flex-wrap: wrap;
+        padding: var(--space-4);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .article__body .essay-disclosure__summary,
+    .article__body .essay-disclosure__summary::before,
+    .article__body .essay-disclosure__action,
+    .article__body .essay-disclosure__action::after { transition: none; }
+
+    .article__body .essay-disclosure[open] > .essay-disclosure__body { animation: none; }
+}

@@ -70,10 +70,12 @@ const recommendations = computed(() => {
             href="https://www.vub.be/"
             aria-label="Vrije Universiteit Brussel"
           >
-            <span
+            <img
               class="footer-banner__logo footer-banner__logo--vub"
+              src="/icons/vub_outline.svg"
+              alt=""
               aria-hidden="true"
-            />
+            >
           </a>
         </div>
       </template>
@@ -152,7 +154,6 @@ p {
 .footer-banner__logo {
   display: block;
   max-width: 100%;
-  background: currentcolor;
 }
 
 .footer-banner__logo--disco {
@@ -166,8 +167,8 @@ p {
 
 .footer-banner__logo--vub {
   width: 8.5rem;
+  height: auto;
   aspect-ratio: 2087.008 / 745.119;
-  mask: url("/icons/vub_outline.svg") center / contain no-repeat;
 }
 
 a {

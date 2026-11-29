@@ -22,4 +22,37 @@
   .page-header p {
     color: var(--text) !important;
   }
+
+  .article__body .essay-disclosure__action { display: none; }
+
+  .article__body .essay-disclosure__summary {
+    padding: 0 !important;
+    background-image: none;
+    transition: none;
+  }
+
+  .article__body .essay-disclosure__summary::before { display: none; }
+  .article__body .essay-disclosure[open] > .essay-disclosure__body { animation: none; }
+
+  .article__body .margin-notes--ready,
+  .article__body .margin-notes--measuring {
+    position: static !important;
+    width: auto !important;
+    margin-top: var(--space-8) !important;
+    visibility: visible !important;
+  }
+
+  .article__body .margin-notes--ready .margin-note-group {
+    position: static !important;
+    margin-bottom: var(--space-4) !important;
+  }
+
+  .article__body .margin-notes__title {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 0 var(--space-4) !important;
+    overflow: visible !important;
+    clip-path: none !important;
+  }
 }

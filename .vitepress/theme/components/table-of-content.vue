@@ -14,12 +14,13 @@ function updateActiveSection() {
   const scrollOffset = typeof site.value.scrollOffset === "number" ? site.value.scrollOffset : 0
   const readingTop = Math.max(scrollPadding, scrollOffset)
   let currentSlug = ""
-  for (const heading of headings) {
+  const visibleHeadings = headings.filter(({ element }) => element.getClientRects().length > 0)
+  for (const heading of visibleHeadings) {
     if (heading.element.getBoundingClientRect().top > readingTop + 1) break
     currentSlug = heading.slug
   }
   if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
-    currentSlug = headings.at(-1)?.slug ?? ""
+    currentSlug = visibleHeadings.at(-1)?.slug ?? ""
   }
   activeSlug.value = currentSlug
 }
@@ -43,12 +44,14 @@ onMounted(() => {
   collectHeadings()
   window.addEventListener("scroll", scheduleUpdate, { passive: true })
   window.addEventListener("resize", scheduleUpdate)
+  window.addEventListener("essay-disclosure-change", scheduleUpdate)
 })
 watch([() => page.value.relativePath, () => page.value.headers], collectHeadings)
 onUnmounted(() => {
   mounted = false
   window.removeEventListener("scroll", scheduleUpdate)
   window.removeEventListener("resize", scheduleUpdate)
+  window.removeEventListener("essay-disclosure-change", scheduleUpdate)
   cancelAnimationFrame(scrollFrame)
 })
 </script>

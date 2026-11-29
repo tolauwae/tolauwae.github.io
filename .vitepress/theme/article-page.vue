@@ -5,8 +5,10 @@ import ArticleMeta from "./components/article-meta.vue"
 import PageHeader from "./components/page-header.vue"
 import TableOfContent from "./components/table-of-content.vue"
 import { useMarginNoteLayout } from "./margin-note-layout"
+import { useCollapsibleSections } from "./collapsible-sections"
 
 const contentRef = useMarginNoteLayout()
+useCollapsibleSections(contentRef)
 const { frontmatter, page } = useData()
 const articleRef = ref<HTMLElement | null>(null)
 const showTitle = ref(false)
@@ -147,6 +149,10 @@ onUnmounted(() => titleObserver?.disconnect())
   line-height: 1.5;
 }
 
+.article__body :deep(:is(h2, h3, h4, h5, h6)) {
+  font-family: var(--serif);
+}
+
 .article__body :deep(sup) {
   line-height: 0;
 }
@@ -169,6 +175,14 @@ onUnmounted(() => titleObserver?.disconnect())
   margin-top: var(--space-10);
   margin-bottom: var(--space-4);
 }
+
+.article__body :deep(.essay-disclosure__summary > h2),
+.article__body :deep(.essay-disclosure__summary > h3),
+.article__body :deep(.essay-disclosure__body > h2),
+.article__body :deep(.essay-disclosure__body > h3) {
+  margin-top: var(--space-10);
+  margin-bottom: var(--space-4);
+}
 .article__body :deep(.margin-notes) { margin-top: var(--space-8); }
 
 .article__body :deep(.margin-notes__title) {
@@ -182,6 +196,7 @@ onUnmounted(() => titleObserver?.disconnect())
   min-width: 0;
   margin-bottom: var(--space-4);
 }
+.article__body :deep(.margin-note-group[hidden]) { display: none; }
 .article__body :deep(.footnote-backref) { display: inline; }
 
 :deep(.footnote-ref a) {
