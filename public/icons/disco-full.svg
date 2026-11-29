@@ -4,8 +4,7 @@
     <style>
       path{fill:currentColor}
       circle,polyline{stroke:currentColor}
-      .sll-logo__orange path{fill:var(--disco-symbol-accent,var(--disco-accent,currentColor))}
-      .disco-logo__accent{fill:var(--disco-accent,currentColor)}
+      .sll-logo__orange path,.disco-logo__accent{fill:var(--disco-accent,currentColor)}
     </style>
   </defs>
   <title>disco-full.svg</title>

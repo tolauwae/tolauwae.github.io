@@ -56,6 +56,8 @@ const normalizedLevel = computed(() => {
 }
 
 .ail-badge {
+  --badge-radius: var(--space-2);
+
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -63,16 +65,22 @@ const normalizedLevel = computed(() => {
   padding: 0 var(--space-1) 0 0;
   font-size: 0.875rem;
   line-height: 1.35;
-  border: 1px solid var(--lines);
-  border-radius: var(--space-1);
+  border: 1px solid var(--subtext);
+  border-radius: var(--badge-radius);
 }
 
 .ail-badge__label {
+  display: inline-flex;
+  align-items: center;
   align-self: stretch;
   padding-inline: var(--space-1);
-  background-color: var(--mantle);
-  border-start-start-radius: inherit;
-  border-end-start-radius: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-inverse);
+  background-color: var(--subtext);
+  border-start-start-radius: calc(var(--badge-radius) - 1px);
+  border-end-start-radius: calc(var(--badge-radius) - 1px);
+  box-shadow: 0 0 0 1px var(--subtext);
 }
 
 .ail-badge__marker {

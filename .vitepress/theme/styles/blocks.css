@@ -54,6 +54,7 @@ th {
 .custom-block a:hover {
     background-color: transparent;
     color: inherit;
+    border-bottom-style: none;
     text-decoration-style: solid;
 }
 

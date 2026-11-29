@@ -81,7 +81,7 @@ const recommendations = computed(() => {
         <h2 id="footer-banner-title">
           Keep reading
         </h2>
-        <div>
+        <div class="footer-banner__reading">
           <ul class="footer-banner__essays">
             <li
               v-for="entry in recommendations"
@@ -156,8 +156,7 @@ p {
 }
 
 .footer-banner__logo--disco {
-  --disco-accent: var(--surface);
-  --disco-symbol-accent: var(--shade);
+  --disco-accent: var(--shade);
 
   width: 13.5rem;
   height: auto;
@@ -180,12 +179,16 @@ a {
 
 a:hover {
   background: transparent;
-  text-decoration: underline;
+  text-decoration-line: underline;
 }
 
 a:focus-visible {
   outline: 2px solid currentcolor;
   outline-offset: 4px;
+}
+
+.footer-banner__reading {
+  --underline-thickness: 1px;
 }
 
 .footer-banner__essays {
@@ -202,6 +205,10 @@ a:focus-visible {
   color: var(--text);
 }
 
+.footer-banner__essay:hover {
+  text-decoration: none;
+}
+
 .footer-banner__label {
   font-family: var(--sans-serif);
   font-size: 0.875rem;
@@ -213,6 +220,12 @@ a:focus-visible {
   font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.3;
+}
+
+.footer-banner__essay:hover .footer-banner__title {
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: 0.2em;
 }
 
 @media (width <= 34rem) {
