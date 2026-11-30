@@ -16,6 +16,7 @@ const formatDate = (date: unknown) => new Intl.DateTimeFormat("en-GB", {
           <a
             class="presentation__slides underline-link"
             :href="frontmatter.slides"
+            target="_self"
           >
             Online presentation
             <svg
@@ -33,6 +34,7 @@ const formatDate = (date: unknown) => new Intl.DateTimeFormat("en-GB", {
         v-if="frontmatter.image"
         class="presentation__image-link"
         :href="frontmatter.slides"
+        target="_self"
         :aria-label="`Open online presentation: ${frontmatter.title}`"
       >
         <img

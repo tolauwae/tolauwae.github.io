@@ -96,10 +96,16 @@ const footerBanner = computed(() => {
     />
 
     <main>
-      <HomePage v-if="frontmatter.home" />
+      <section v-if="page.isNotFound">
+        <PageHeader variant="overview">
+          <h1>Page not found</h1>
+          <p>The page you’re looking for doesn’t exist.</p>
+        </PageHeader>
+      </section>
+      <HomePage v-else-if="frontmatter.home" />
       <PresentationsOverview v-else-if="page.relativePath === 'presentations/index.md'" />
       <PresentationPage v-else-if="frontmatter.layout === 'presentation'" />
-      <div v-else-if="page.relativePath.endsWith('/index.md')">
+      <div v-else-if="page.relativePath === 'essays/index.md'">
         <OverviewPage />
       </div>
       <div v-else-if="frontmatter.layout === 'article' || frontmatter.article">
