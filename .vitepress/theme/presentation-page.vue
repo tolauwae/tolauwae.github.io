@@ -10,7 +10,7 @@ const formatDate = (date: unknown) => new Intl.DateTimeFormat("en-GB", {
 
 <template>
   <article :class="{ 'presentation-page--with-image': frontmatter.image }">
-    <PageHeader variant="overview">
+    <PageHeader>
       <template #before-title>
         <div class="presentation__link-container">
           <a
@@ -37,6 +37,7 @@ const formatDate = (date: unknown) => new Intl.DateTimeFormat("en-GB", {
       >
         <img
           class="presentation__image"
+          :class="{ 'slide-image--bordered': frontmatter.imageBorder }"
           :src="frontmatter.image"
           :alt="`Title slide for ${frontmatter.title}`"
         >
@@ -185,7 +186,7 @@ const formatDate = (date: unknown) => new Intl.DateTimeFormat("en-GB", {
 
 @media (width > 62rem) {
   .presentation__facts {
-    width: min(20rem, calc((100vw - var(--content-max-width)) / 2 - var(--space-6) - var(--space-4)));
+    width: min(20rem, calc((100vw - var(--page-max-width)) / 2 + var(--sidebar-max-width) - var(--space-6) - var(--space-4)));
   }
 
   .presentation-page--with-image .presentation__facts {

@@ -59,11 +59,8 @@ onUnmounted(() => {
 <template>
   <nav
     id="toc"
-    aria-labelledby="toc-title"
+    aria-label="Contents"
   >
-    <h2 id="toc-title">
-      Contents
-    </h2>
     <ul v-if="page.headers.length">
       <li
         v-for="header in page.headers"
@@ -97,12 +94,6 @@ onUnmounted(() => {
   #toc {
     transition: none;
   }
-}
-
-h2 {
-  margin: 0 0 var(--space-2);
-  font-family: var(--sans-serif);
-  font-size: var(--font-size-toc-heading);
 }
 
 :deep(ul) {

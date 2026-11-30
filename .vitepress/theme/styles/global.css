@@ -78,6 +78,61 @@ pre, code {
     color: var(--subtext);
 }
 
+.slide-image--bordered {
+    outline: 1px solid var(--lines);
+    outline-offset: -1px;
+}
+
+.home-feature-link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    box-sizing: border-box;
+    height: 100%;
+    padding-top: var(--space-4);
+    color: var(--text);
+    font-family: var(--sans-serif);
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--lines);
+    transition: opacity 180ms ease;
+}
+
+.home-feature-link:hover { background: transparent; }
+.home-feature-link:is(:hover, :focus-visible) { opacity: 0.5; }
+
+.home-feature-link:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 4px;
+}
+
+.home-feature-link__title {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.home-feature-link__arrow {
+    opacity: 0;
+    transition: opacity 180ms ease;
+}
+
+.home-feature-link:is(:hover, :focus-visible) .home-feature-link__arrow { opacity: 1; }
+
+.home-feature-link__description {
+    color: var(--subtext);
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-feature-link,
+    .home-feature-link__arrow { transition: none; }
+}
+
 .fade-item__content { transition: opacity 180ms ease; }
 
 .fade-item:is(:hover, :focus-visible) .fade-item__content { opacity: 0.5; }

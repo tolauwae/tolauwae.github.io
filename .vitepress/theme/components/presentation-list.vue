@@ -1,9 +1,6 @@
 <script setup lang="ts">
 import {data as presentations} from "../../../presentations.data"
-
-const formatDate = (date: unknown) => new Intl.DateTimeFormat("en-US", {
-  day: "2-digit", month: "short", year: "numeric", timeZone: "UTC",
-}).format(new Date(String(date)))
+import {formatPresentationDate} from "../presentation-date"
 </script>
 
 <template>
@@ -20,7 +17,10 @@ const formatDate = (date: unknown) => new Intl.DateTimeFormat("en-US", {
         class="presentation-list__link fade-item"
         :href="presentation.url"
       >
-        <span class="presentation-list__image">
+        <span
+          class="presentation-list__image"
+          :class="{ 'slide-image--bordered': presentation.frontmatter.image && presentation.frontmatter.imageBorder }"
+        >
           <img
             v-if="presentation.frontmatter.image"
             :src="presentation.frontmatter.image"
@@ -35,7 +35,7 @@ const formatDate = (date: unknown) => new Intl.DateTimeFormat("en-US", {
         <span class="presentation-list__content fade-item__content">
           <span class="presentation-list__meta">
             <span>{{ presentation.frontmatter.venue }}</span>
-            <span>{{ formatDate(presentation.frontmatter.date) }}</span>
+            <span>{{ formatPresentationDate(presentation.frontmatter.date) }}</span>
           </span>
           <span class="presentation-list__title">{{ presentation.frontmatter.title }}</span>
         </span>

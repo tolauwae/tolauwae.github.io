@@ -5,10 +5,7 @@ import EssayList from "./components/essay-list.vue"
 
 <template>
   <section class="overview">
-    <PageHeader
-      variant="overview"
-      wide
-    />
+    <PageHeader variant="overview" />
     <main class="overview__content page-container">
       <h3>All Essays</h3>
       <EssayList />

@@ -5,10 +5,7 @@ import PresentationList from "./components/presentation-list.vue"
 
 <template>
   <section>
-    <PageHeader
-      variant="overview"
-      wide
-    />
+    <PageHeader variant="overview" />
     <div class="presentations-overview page-container">
       <PresentationList />
     </div>

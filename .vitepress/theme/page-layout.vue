@@ -13,30 +13,57 @@ import PresentationsOverview from './presentations-overview.vue'
 
 // https://vitepress.dev/reference/runtime-api#usedata
 const {frontmatter, page} = useData()
-const showHomeNavigation = ref(false)
-let headerObserver: IntersectionObserver | undefined
-let observationVersion = 0
+const homeNavProgress = ref(0)
+const exploreHeight = ref(0)
+const homeTitleTransform = ref('none')
+let scrollFrame = 0
 
-async function observeHomeHeader() {
-  const version = ++observationVersion
-  headerObserver?.disconnect()
-  showHomeNavigation.value = false
+const clamp = (value: number) => Math.max(0, Math.min(1, value))
+
+function updateHomeTransition() {
+  scrollFrame = 0
   if (!frontmatter.value.home) return
-  await nextTick()
-  if (version !== observationVersion) return
-  const header = document.querySelector('.home .page-header')
-  if (!header) return
-  headerObserver = new IntersectionObserver(([entry]) => {
-    showHomeNavigation.value = entry.boundingClientRect.bottom <= 0
-  }, {threshold: 0})
-  headerObserver.observe(header)
+  const title = document.querySelector<HTMLElement>('.home__intro h1')
+  const intro = document.querySelector<HTMLElement>('.home__intro')
+  const brand = document.querySelector<HTMLElement>('.site-nav__name')
+  if (!title || !intro || !brand) return
+
+  const titleTop = intro.getBoundingClientRect().top + parseFloat(getComputedStyle(title).marginTop)
+  const targetTop = brand.getBoundingClientRect().top
+  const distance = Math.max(1, titleTop + window.scrollY - targetTop)
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  let titleProgress = clamp(window.scrollY / distance)
+  if (reducedMotion) {
+    titleProgress = Number(titleProgress >= 1)
+  }
+  const scale = parseFloat(getComputedStyle(brand).fontSize) / parseFloat(getComputedStyle(title).fontSize)
+  const shift = brand.getBoundingClientRect().left - intro.getBoundingClientRect().left
+  homeTitleTransform.value = `translateX(${shift * titleProgress}px) scale(${1 + (scale - 1) * titleProgress})`
+  homeNavProgress.value = titleProgress
 }
 
-onMounted(observeHomeHeader)
-watch(() => page.value.relativePath, observeHomeHeader)
+function scheduleHomeTransition() {
+  if (!frontmatter.value.home) return
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(updateHomeTransition)
+}
+
+async function refreshHomeTransition() {
+  homeNavProgress.value = 0
+  homeTitleTransform.value = 'none'
+  await nextTick()
+  scheduleHomeTransition()
+}
+
+onMounted(() => {
+  window.addEventListener('scroll', scheduleHomeTransition, {passive: true})
+  window.addEventListener('resize', scheduleHomeTransition)
+  refreshHomeTransition()
+})
+watch(() => page.value.relativePath, refreshHomeTransition)
 onUnmounted(() => {
-  observationVersion++
-  headerObserver?.disconnect()
+  window.removeEventListener('scroll', scheduleHomeTransition)
+  window.removeEventListener('resize', scheduleHomeTransition)
+  cancelAnimationFrame(scrollFrame)
 })
 
 const footerBanner = computed(() => {
@@ -51,13 +78,22 @@ const footerBanner = computed(() => {
 <template>
   <div
     class="site-layout"
-    :class="{ 'site-layout--home': frontmatter.home, 'site-layout--nav-visible': showHomeNavigation }"
+    :class="{ 'site-layout--home': frontmatter.home, 'site-layout--nav-visible': homeNavProgress > 0, 'site-layout--exploring': exploreHeight > 0 }"
+    :style="frontmatter.home ? { '--home-nav-progress': homeNavProgress, '--home-title-opacity': clamp((1 - homeNavProgress) * 4), '--home-brand-opacity': clamp((homeNavProgress - 0.75) * 4), '--home-title-transform': homeTitleTransform } : undefined"
   >
     <div
-      class="navigation-surface glass glass--navigation"
+      class="explore-backdrop glass glass--navigation"
       aria-hidden="true"
     />
-    <SiteNavbar />
+    <div
+      class="navigation-surface"
+      aria-hidden="true"
+      :style="exploreHeight ? { height: `calc(var(--navbar-height) + ${exploreHeight}px)` } : undefined"
+    />
+    <SiteNavbar
+      :inert="frontmatter.home && homeNavProgress < 1"
+      @explore-height="exploreHeight = $event"
+    />
 
     <main>
       <HomePage v-if="frontmatter.home" />
@@ -71,7 +107,7 @@ const footerBanner = computed(() => {
       </div>
       <section v-else>
         <PageHeader variant="overview" />
-        <Content class="page-content prose-container" />
+        <Content class="page-content page-container" />
       </section>
     </main>
 
@@ -95,9 +131,27 @@ const footerBanner = computed(() => {
   inset: 0 0 auto;
   z-index: 19;
   height: var(--navbar-height);
+  background: white;
   border: 0;
   pointer-events: none;
-  transition: height 220ms ease;
+  transition: height 260ms ease;
+}
+
+.explore-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 18;
+  backdrop-filter: blur(13.6px);
+  border: 0;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease, visibility 220ms;
+}
+
+.site-layout--exploring .explore-backdrop {
+  visibility: visible;
+  opacity: 1;
 }
 
 .site-layout--home :deep(.site-nav) {
@@ -111,24 +165,40 @@ const footerBanner = computed(() => {
   opacity: 0;
   clip-path: inset(0 0 100%);
   pointer-events: none;
-  transition: clip-path 220ms ease, opacity 220ms ease, visibility 220ms;
+  transition: none;
 }
+
+.site-layout--home .navigation-surface { transition: height 220ms ease; }
 
 .site-layout--home.site-layout--nav-visible :deep(.site-nav),
 .site-layout--home.site-layout--nav-visible .navigation-surface {
   visibility: visible;
-  opacity: 1;
+  opacity: var(--home-nav-progress);
   clip-path: inset(0);
 }
 
-.site-layout--home.site-layout--nav-visible :deep(.site-nav) { pointer-events: auto; }
+.site-layout--home.site-layout--nav-visible :deep(.site-nav) {
+  clip-path: none;
+  pointer-events: auto;
+}
+
+.site-layout--home :deep(.site-nav__brand) { opacity: var(--home-brand-opacity); }
+
+.site-layout--home :deep(.home__intro h1) {
+  transform: var(--home-title-transform);
+  transform-origin: top left;
+  opacity: var(--home-title-opacity);
+}
 
 .site-layout:has(.article--reading) .navigation-surface {
   height: calc(var(--navbar-height) + var(--essay-bar-height));
 }
 
+.site-layout--exploring :deep(.secondary-bar) { visibility: hidden; }
+
 @media (prefers-reduced-motion: reduce) {
   .navigation-surface,
+  .explore-backdrop,
   .site-layout--home :deep(.site-nav),
   .site-layout--home .navigation-surface {
     transition: none;

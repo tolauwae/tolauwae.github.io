@@ -7,14 +7,7 @@ import SelectedPresentations from "./components/selected-presentations.vue"
 import ResearchIntroduction from "./components/research-introduction.vue"
 import ArrowIcon from "./components/arrow-icon.vue"
 import PaperList from "./components/paper-list.vue"
-
-const quickLinks = [
-  {title: "Contact", href: "mailto:tom.lauwaerts@vub.be", description: "Get in touch by email."},
-  {title: "Essays", href: "/essays/", description: "Writing on technology, research, and ideas."},
-  {title: "Presentations", href: "/presentations/", description: "Talks and slides from conferences and events."},
-  {title: "Papers", href: "https://scholar.google.com/citations?user=uHdt08sAAAAJ&hl=en&oi=ao", description: "Research papers and publications on Google Scholar."},
-  {title: "Projects", href: "https://github.com/tolauwae", description: "Explore projects and code on GitHub."},
-]
+import {homeLinks as quickLinks} from "./home-links"
 
 const linksCarousel = ref<HTMLElement | null>(null)
 const activeLink = ref(0)
@@ -62,10 +55,10 @@ function moveLink(direction: number) {
         >
           <a
             :href="link.href"
-            class="home__navigation-link"
+            class="home-feature-link"
           >
-            <span class="home__navigation-title">{{ link.title }} <ArrowIcon class="home__navigation-arrow" /></span>
-            <span class="home__navigation-description">{{ link.description }}</span>
+            <span class="home-feature-link__title">{{ link.title }} <ArrowIcon class="home-feature-link__arrow" /></span>
+            <span class="home-feature-link__description">{{ link.description }}</span>
           </a>
         </li>
       </ul>
@@ -100,7 +93,7 @@ function moveLink(direction: number) {
 
     <ResearchIntroduction />
 
-    <div class="home__content prose-container">
+    <div class="home__content page-container">
       <section
         class="home__section section__fullwidth"
         aria-labelledby="essays-heading"
@@ -149,7 +142,6 @@ section {
 }
 
 .home :deep(.page-header__grid) {
-  max-width: var(--page-max-width);
   min-height: 0;
   padding-bottom: var(--space-4);
 }
@@ -159,7 +151,7 @@ section {
 .home :deep(.page-header::after) { display: none; }
 
 .home__intro h1 {
-  margin: 0;
+  margin: var(--space-8) 0 0;
   font-family: var(--font-title);
   font-size: clamp(2.75rem, 6vw, 5rem);
   line-height: 1.2;
@@ -169,7 +161,6 @@ section {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-2);
-  max-width: var(--page-max-width);
   padding-top: var(--space-12);
   color: var(--text);
 }
@@ -189,51 +180,6 @@ section {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.home__navigation-link {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  height: 100%;
-  box-sizing: border-box;
-  padding-top: var(--space-4);
-  color: var(--text);
-  font-family: var(--sans-serif);
-  background: transparent;
-  border: 0;
-  border-top: 1px solid var(--lines);
-  transition: opacity 180ms ease;
-}
-
-.home__navigation-link:hover { background: transparent; }
-.home__navigation-link:is(:hover, :focus-visible) { opacity: 0.5; }
-
-.home__navigation-link:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 4px;
-}
-
-.home__navigation-title {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  font-size: 1.125rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.home__navigation-arrow {
-  opacity: 0;
-  transition: opacity 180ms ease;
-}
-
-.home__navigation-link:is(:hover, :focus-visible) .home__navigation-arrow { opacity: 1; }
-
-.home__navigation-description {
-  color: var(--subtext);
-  font-size: 0.875rem;
-  line-height: 1.4;
 }
 
 .home__navigation-controls { display: none; }
@@ -323,8 +269,4 @@ section {
   .home__navigation-previous { transform: rotate(180deg); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .home__navigation-link,
-  .home__navigation-arrow { transition: none; }
-}
 </style>

@@ -1,141 +1,143 @@
 <script setup lang="ts">
 import {data as presentations} from "../../../presentations.data"
-import ArrowLink from "./arrow-link.vue"
+import ArrowIcon from "./arrow-icon.vue"
+import {formatPresentationDate} from "../presentation-date"
 
 const selectedPresentations = presentations.slice(0, 2)
 </script>
 
 <template>
   <section
-    class="selected-presentations"
-    aria-labelledby="selected-presentations-heading"
+    class="selected-presentations page-container"
+    aria-label="Presentations"
   >
-    <div class="selected-presentations__inner">
-      <header class="selected-presentations__header">
-        <h2 id="selected-presentations-heading">
-          Presentations
-        </h2>
-        <ArrowLink
-          class="view-all-link"
-          href="/presentations/"
-          aria-label="View all presentations"
-        >
-          View all
-        </ArrowLink>
-      </header>
-      <ul
-        v-if="selectedPresentations.length"
-        class="selected-presentations__list"
+    <ul
+      v-if="selectedPresentations.length"
+      class="selected-presentations__list"
+    >
+      <li
+        v-for="presentation in selectedPresentations"
+        :key="presentation.url"
       >
-        <li
-          v-for="(presentation, index) in selectedPresentations"
-          :key="presentation.url"
+        <a
+          class="selected-presentations__image-link"
+          :href="presentation.url"
+          :aria-label="`View presentation: ${presentation.frontmatter.title}`"
         >
-          <a
-            class="selected-presentations__link"
-            :href="presentation.url"
+          <span
+            class="selected-presentations__image"
+            :class="{ 'slide-image--bordered': presentation.frontmatter.image && presentation.frontmatter.imageBorder }"
           >
-            <span class="selected-presentations__image">
-              <img
-                v-if="presentation.frontmatter.image"
-                :src="presentation.frontmatter.image"
-                :alt="`Title slide for ${presentation.frontmatter.title}`"
-                loading="lazy"
-              >
-              <span
-                v-else
-                aria-hidden="true"
-              >Presentation</span>
-            </span>
+            <img
+              v-if="presentation.frontmatter.image"
+              :src="presentation.frontmatter.image"
+              :alt="`Title slide for ${presentation.frontmatter.title}`"
+              loading="lazy"
+            >
             <span
-              v-if="index === 0"
-              class="selected-presentations__venue"
-            >{{ [presentation.frontmatter.venue, presentation.frontmatter.city].filter(Boolean).join(', ') }}</span>
-            <span class="selected-presentations__title">{{ presentation.frontmatter.title }}</span>
-            <span
-              v-if="index === 0 && presentation.frontmatter.description"
-              class="selected-presentations__description"
-            >{{ presentation.frontmatter.description }}</span>
-          </a>
-        </li>
-      </ul>
-      <p
-        v-else
-        class="selected-presentations__empty"
-      >
-        Presentations will be added here soon.
-      </p>
-    </div>
+              v-else
+              aria-hidden="true"
+            >Presentation</span>
+          </span>
+        </a>
+        <div class="selected-presentations__meta home-feature-link__description">
+          <a
+            v-if="presentation.frontmatter.venueUrl"
+            class="selected-presentations__venue"
+            :href="presentation.frontmatter.venueUrl"
+          >{{ presentation.frontmatter.venue }}</a>
+          <span v-else>{{ presentation.frontmatter.venue }}</span>
+          <span>{{ formatPresentationDate(presentation.frontmatter.date).replace(',', '') }}</span>
+        </div>
+        <a
+          class="home-feature-link fade-item"
+          :href="presentation.url"
+        >
+          <span class="home-feature-link__title fade-item__content">{{ presentation.frontmatter.title }} <ArrowIcon class="home-feature-link__arrow" /></span>
+          <span
+            v-if="presentation.frontmatter.description"
+            class="home-feature-link__description fade-item__content"
+          >{{ presentation.frontmatter.description }}</span>
+        </a>
+      </li>
+    </ul>
+    <p
+      v-else
+      class="home-feature-link__description"
+    >
+      Presentations will be added here soon.
+    </p>
   </section>
 </template>
 
 <style scoped>
-.selected-presentations {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-}
-
-.selected-presentations::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: var(--shade);
-  mask: url("/dot-callouts.svg") repeat;
-  pointer-events: none;
-  content: "";
-}
-
-.selected-presentations__inner {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: var(--page-max-width);
-  margin: 0 auto;
-  padding: var(--space-8) var(--space-4);
-}
-
-.selected-presentations__header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-  margin-bottom: var(--space-10);
-}
-
-.selected-presentations__header h2 {
-  margin: 0;
-  font-family: var(--sans-serif);
-  font-size: 2rem;
-  line-height: 1.1;
-}
+.selected-presentations { padding-block: var(--space-8); }
 
 .selected-presentations__list {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-8);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.selected-presentations__link {
+.selected-presentations__list li {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  color: var(--text);
+  border-bottom: 1px solid var(--lines);
+}
+
+.selected-presentations__list .home-feature-link {
+  padding-top: 0;
+  padding-bottom: var(--space-4);
+  flex: 1;
+  height: auto;
+  border-top: 0;
+}
+
+.selected-presentations__list .home-feature-link:is(:hover, :focus-visible) { opacity: 1; }
+
+.selected-presentations__image-link {
+  display: block;
   background: transparent;
   border: 0;
+}
+
+.selected-presentations__image-link:hover { background: transparent; }
+
+.selected-presentations__image-link:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+.selected-presentations__image-link:is(:hover, :focus-visible) ~ .home-feature-link .fade-item__content { opacity: 0.5; }
+.selected-presentations__image-link:is(:hover, :focus-visible) ~ .home-feature-link .home-feature-link__arrow { opacity: 1; }
+
+.selected-presentations__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-6);
+  margin: var(--space-6) 0 var(--space-3);
+  font-family: var(--sans-serif);
+}
+
+.selected-presentations__venue {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
   transition: opacity 180ms ease;
 }
 
-.selected-presentations__link:hover { background: transparent; }
+.selected-presentations__venue:hover { background: transparent; }
 
-.selected-presentations__link:is(:hover, :focus-visible) { opacity: 0.5; }
+.selected-presentations__venue:is(:hover, :focus-visible) { opacity: 0.5; }
 
-.selected-presentations__link:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 4px;
+.selected-presentations__venue:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 3px;
 }
 
 .selected-presentations__image {
@@ -143,9 +145,8 @@ const selectedPresentations = presentations.slice(0, 2)
   place-items: center;
   overflow: hidden;
   aspect-ratio: 16 / 9;
-  margin-bottom: var(--space-2);
   color: var(--subtext);
-  background: white;
+  background: var(--shallow);
 }
 
 .selected-presentations__image img {
@@ -155,32 +156,12 @@ const selectedPresentations = presentations.slice(0, 2)
   object-position: center bottom;
 }
 
-.selected-presentations__venue,
-.selected-presentations__description,
-.selected-presentations__empty {
-  color: var(--subtext);
-}
-
-.selected-presentations__venue { font-size: var(--tiny); }
-
-.selected-presentations__title {
-  font-family: var(--serif);
-  font-size: 1.4rem;
-  font-weight: bold;
-  line-height: 1.15;
-}
-
-.selected-presentations__description { line-height: 1.3; }
-
 @media (width <= 34rem) {
-  .selected-presentations__inner { padding: var(--space-5) var(--space-4); }
-  .selected-presentations__header { margin-bottom: var(--space-6); }
-  .selected-presentations__header h2 { font-size: 1.6rem; }
   .selected-presentations__list { grid-template-columns: 1fr; }
   .selected-presentations__list li + li { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .selected-presentations__link { transition: none; }
+  .selected-presentations__venue { transition: none; }
 }
 </style>

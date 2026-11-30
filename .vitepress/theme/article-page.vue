@@ -4,6 +4,7 @@ import { useData } from "vitepress"
 import ArticleMeta from "./components/article-meta.vue"
 import PageHeader from "./components/page-header.vue"
 import TableOfContent from "./components/table-of-content.vue"
+import SecondaryBar from "./components/secondary-bar.vue"
 import { useMarginNoteLayout } from "./margin-note-layout"
 import { useCollapsibleSections } from "./collapsible-sections"
 
@@ -42,18 +43,15 @@ onUnmounted(() => titleObserver?.disconnect())
     :class="{ 'article--reading': showTitle }"
   >
     <PageHeader />
-    <div
-      class="essay-bar"
-      :class="{ 'essay-bar--visible': showTitle }"
+    <SecondaryBar
+      :visible="showTitle"
       aria-hidden="true"
     >
-      <div class="essay-bar__content">
-        <span
-          class="essay-bar__title"
-          :title="title"
-        >{{ title }}</span>
-      </div>
-    </div>
+      <span
+        class="essay-bar__title"
+        :title="title"
+      >{{ title }}</span>
+    </SecondaryBar>
     <main class="article__main">
       <ArticleMeta />
       <section
@@ -76,36 +74,7 @@ onUnmounted(() => titleObserver?.disconnect())
   --reading-bar-height: var(--essay-bar-height);
 }
 
-.essay-bar {
-  position: fixed;
-  inset: var(--navbar-height) 0 auto;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  box-sizing: border-box;
-  height: var(--essay-bar-height);
-  padding-inline: var(--space-6);
-  color: var(--text);
-  border-bottom: 1px solid var(--lines);
-  visibility: hidden;
-  opacity: 0;
-  clip-path: inset(0 0 100%);
-  pointer-events: none;
-  transition: clip-path 220ms ease, opacity 220ms ease, visibility 220ms;
-}
-
-.essay-bar--visible {
-  visibility: visible;
-  opacity: 1;
-  clip-path: inset(0);
-}
-
-.essay-bar__content {
-  width: 100%;
-  max-width: var(--page-max-width);
-  min-width: 0;
-  margin: 0 auto;
-}
+.article :deep(.secondary-bar) { pointer-events: none; }
 
 .essay-bar__title {
   display: block;
@@ -115,18 +84,6 @@ onUnmounted(() => titleObserver?.disconnect())
   font-weight: 500;
   white-space: nowrap;
   text-overflow: ellipsis;
-}
-
-@media (width <= 34rem) {
-  .essay-bar {
-    padding-inline: var(--space-4);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .essay-bar {
-    transition: none;
-  }
 }
 
 :deep(ul) {
@@ -143,9 +100,12 @@ onUnmounted(() => titleObserver?.disconnect())
 
 .article__content #toc {
   grid-column: 1;
+  grid-row: 1;
+  padding-left: var(--space-4);
 }
 
 .article__body {
+  grid-row: 1;
   line-height: 1.5;
 }
 

@@ -1,7 +1,8 @@
 @media print {
   .site-nav,
   .navigation-surface,
-  .essay-bar {
+  .explore-backdrop,
+  .secondary-bar {
     display: none !important;
   }
 
