@@ -10,6 +10,8 @@ import OverviewPage from './overview-page.vue'
 import PageHeader from './components/page-header.vue'
 import PresentationPage from './presentation-page.vue'
 import PresentationsOverview from './presentations-overview.vue'
+import PapersOverview from './papers-overview.vue'
+import PaperPage from './paper-page.vue'
 
 // https://vitepress.dev/reference/runtime-api#usedata
 const {frontmatter, page} = useData()
@@ -103,6 +105,8 @@ const footerBanner = computed(() => {
       <HomePage v-else-if="frontmatter.home" />
       <PresentationsOverview v-else-if="frontmatter.layout === 'presentations-overview'" />
       <PresentationPage v-else-if="frontmatter.layout === 'presentation'" />
+      <PapersOverview v-else-if="frontmatter.layout === 'papers-overview'" />
+      <PaperPage v-else-if="frontmatter.layout === 'paper'" />
       <div v-else-if="frontmatter.layout === 'essays-overview'">
         <OverviewPage />
       </div>

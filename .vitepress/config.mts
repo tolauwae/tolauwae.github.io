@@ -7,6 +7,11 @@ import collapsibleSections from './markdown/collapsible-sections'
 export default defineConfig({
   title: "tolauwae.github.io",
   description: "Personal website",
+  transformPageData(pageData) {
+    if (pageData.frontmatter.layout === "paper" && pageData.params?.title) {
+      pageData.title = pageData.params.title
+    }
+  },
   markdown: {
     headers: true,
     // The theme uses a restrained palette: unlisted token scopes inherit black.

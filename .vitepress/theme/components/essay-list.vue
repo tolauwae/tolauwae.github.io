@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {computed} from "vue"
-import {data as essays} from "../../../essays.data"
+import {data as essays} from "../../../data/essays.data"
 import {formatDate} from "../date"
 
 const props = defineProps<{limit?: number}>()

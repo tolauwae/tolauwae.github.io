@@ -123,21 +123,19 @@ function moveLink(direction: number) {
             Latest Papers
           </h3><ArrowLink
             class="home__more view-all-link"
-            href="https://scholar.google.com/citations?user=uHdt08sAAAAJ&hl=en&oi=ao"
-            aria-label="View all papers on Google Scholar"
+            href="/papers/"
+            aria-label="View all papers"
           >
             View all
           </ArrowLink>
         </div>
-        <PaperList />
+        <PaperList :limit="2" />
       </section>
     </div>
   </section>
 </template>
 
 <style scoped>
-.home :deep(.entry-list__meta),
-.home :deep(.entry-list__description),
 .home :deep(.home-feature-link__description) {
   font-family: var(--sans-serif);
 }

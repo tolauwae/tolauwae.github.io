@@ -1,0 +1,462 @@
+
+@InProceedings{	  lauwaerts22:event-based-out-of-place-debugging,
+  title		= {Event-{{Based Out}}-of-{{Place Debugging}}},
+  booktitle	= {Proceedings of the 19th {{International Conference}} on
+		  {{Managed Programming Languages}} and {{Runtimes}}},
+  author	= {Lauwaerts, Tom and Castillo, Carlos Rojas and Singh,
+		  Robbert Gurdeep and Marra, Matteo and Scholliers,
+		  Christophe and Gonzalez Boix, Elisa},
+  year		= 2022,
+  month		= nov,
+  series	= {{{MPLR}} '22},
+  pages		= {85--97},
+  publisher	= {Association for Computing Machinery},
+  address	= {New York, NY, USA},
+  doi		= {10.1145/3546918.3546920},
+  urldate	= {2023-09-26},
+  abstract	= {Debugging IoT applications is challenging due to the
+		  hardware constraints of IoT devices, making advanced
+		  techniques like record-replay debugging impractical. As a
+		  result, programmers often rely on manual resets or
+		  inefficient and time-consuming debugging techniques such as
+		  printf. Although simulators can help in that regard, their
+		  applicability is limited because they fall short of
+		  accurately simulating and reproducing the runtime
+		  conditions where bugs appear. In this work, we explore a
+		  novel debugging approach called event-based out-of-place
+		  debugging in which developers can capture a remotely
+		  running program and debug it locally on a (more powerful)
+		  machine. Our approach thus provides rich debugging features
+		  (e.g., step-back) that normally would not run on the
+		  hardware restricted devices. Two different strategies are
+		  offered to deal with resources which cannot be easily
+		  transferred (e.g., sensors): pull-based (akin to remote
+		  debugging), or push-based (where data updates are pushed to
+		  developer's machine during the debug session). We present
+		  EDWARD, an event-based out-of-place debugger prototype,
+		  implemented by extending the WARDuino WebAssembly
+		  microcontroller Virtual Machine, that has been integrated
+		  into Visual Studio Code. To validate our approach, we show
+		  how our debugger helps uncover IoT bugs representative of
+		  real-world applications through several use-case
+		  applications. Initial benchmarks show that event-based
+		  out-of-place debugging can drastically reduce debugging
+		  latency.},
+  isbn		= {978-1-4503-9696-7},
+  keywords	= {Debugger,Internet-of-Things,Out-of-place debugging,Virtual
+		  Machine,WARDuino,WebAssembly}
+}
+
+@InProceedings{	  lauwaerts23:demo,
+  title		= {Demo: {{Debugging Constraint Devices}} with {{EDWARD}}},
+  shorttitle	= {Demo},
+  booktitle	= {Proceedings of the 21st {{Annual International
+		  Conference}} on {{Mobile Systems}}, {{Applications}} and
+		  {{Services}}},
+  author	= {Lauwaerts, Tom and Rojas Castillo, Carlos and Gonzalez
+		  Boix, Elisa and Scholliers, Christophe},
+  year		= 2023,
+  month		= jun,
+  series	= {{{MobiSys}} '23},
+  pages		= {602--603},
+  publisher	= {Association for Computing Machinery},
+  address	= {New York, NY, USA},
+  doi		= {10.1145/3581791.3597293},
+  urldate	= {2026-12-01},
+  abstract	= {Debugging embedded systems is difficult due to the
+		  restricted resources available, and the hard to reproduce
+		  bugs. Moreover, few debugging facilities are available for
+		  constrained devices. To address this, we build upon a
+		  recent technique for big data applications, called
+		  out-of-place debugging. An out-of-place debugger captures a
+		  remote process and debugs it locally. However, embedded
+		  devices include external resources that are not available
+		  locally. We therefore developed a novel hybrid out-of-place
+		  debugger, which allows a process running on an embedded
+		  device to be partially captured, but still receive data and
+		  events produced by the hardware. This has the advantage
+		  that we can use all the resources of the local machine to
+		  implement advanced debugging features, such as back-in-time
+		  debugging. Our demo shows how the EDWARD prototype in VS
+		  Code can debug a common hardware issue, and a concurrency
+		  bug on an ESP32. We also show how these issues are hard to
+		  find with logging or classic remote debuggers.},
+  isbn		= {979-8-4007-0110-8},
+  keywords	= {debugger,IoT,out-of-place debugging,webassembly}
+}
+
+@InProceedings{	  lauwaerts23:out-of-place-debugging,
+  title		= {Out-of-{{Place Debugging}} on {{Constraint Devices}} with
+		  the {{EDWARD Debugger}} ({{Demo}})},
+  booktitle	= {Proceedings of the 1st {{ACM International Workshop}} on
+		  {{Future Debugging Techniques}}},
+  author	= {Lauwaerts, Tom and Rojas Castillo, Carlos and Gonzalez
+		  Boix, Elisa and Scholliers, Christophe},
+  year		= 2023,
+  month		= jul,
+  series	= {{{DEBT}} 2023},
+  pages		= {3--4},
+  publisher	= {Association for Computing Machinery},
+  address	= {New York, NY, USA},
+  doi		= {10.1145/3605155.3605862},
+  urldate	= {2026-12-01},
+  abstract	= {Debugging embedded systems is difficult due to the
+		  restricted resources available, and the the difficulty of
+		  reproducing bugs. Moreover, few debugging facilities are
+		  available for constrained devices. To address these
+		  problems, we build upon a recent technique for debugging
+		  big data applications, called out-of-place debugging. An
+		  out-of-place debugger captures a remote process and debugs
+		  it locally. However, embedded devices include external
+		  resources that are not available locally. We therefore
+		  developed a novel hybrid out-of-place debugger, which
+		  allows a process running on an embedded device to be
+		  partially captured, but still receive data and events
+		  produced by the hardware. This has the advantage that we
+		  can use all the resources of the local machine to implement
+		  advanced debugging features, such as back-in-time
+		  debugging. Our demo shows how the EDWARD prototype in VS
+		  Code can debug a common hardware issue, and a concurrency
+		  bug on an ESP32. We also show how these issues are
+		  difficult to find, or even remain hidden, when using
+		  logging or classic remote debuggers.},
+  isbn		= {979-8-4007-0245-7},
+  keywords	= {Debugger,Embedded devices,IoT,Out-of-place debugging}
+}
+
+@Article{	  lauwaerts24:latch,
+  title		= {Latch: {{Enabling}} Large-Scale Automated Testing on
+		  Constrained Systems},
+  author	= {Lauwaerts, Tom and Marr, Stefan and Scholliers,
+		  Christophe},
+  year		= 2024,
+  journal	= {Science of Computer Programming},
+  volume	= {238},
+  pages		= {103157},
+  issn		= {0167-6423},
+  doi		= {10.1016/j.scico.2024.103157},
+  abstract	= {Testing is an essential part of the software development
+		  cycle. Unfortunately, testing on constrained devices is
+		  currently very challenging. First, the limited memory of
+		  constrained devices severely restricts the size of test
+		  suites. Second, the limited processing power causes test
+		  suites to execute slowly, preventing a fast feedback loop.
+		  Third, when the constrained device becomes unresponsive, it
+		  is impossible to distinguish between the test failing or
+		  taking very long, forcing the developer to work with
+		  timeouts. Unfortunately, timeouts can cause tests to be
+		  flaky, i.e., have unpredictable outcomes independent of
+		  code changes. Given these problems, most IoT developers
+		  rely on laborious manual testing. In this paper, we propose
+		  the novel testing framework Latch (Large-scale Automated
+		  Testing on Constrained Hardware) to overcome the three main
+		  challenges of running large test suites on constrained
+		  hardware, as well as automate manual testing scenarios
+		  through a novel testing methodology based on debugger-like
+		  operations---we call this new testing approach managed
+		  testing. The core idea of Latch is to enable testing on
+		  constrained devices without those devices maintaining the
+		  whole test suite in memory. Therefore, programmers script
+		  and run tests on a workstation which then step-wise
+		  instructs the constrained device to execute each test,
+		  thereby overcoming the memory constraints. Our testing
+		  framework further allows developers to mark tests as
+		  depending on other tests. This way, Latch can skip tests
+		  that depend on previously failing tests resulting in a
+		  faster feedback loop. Finally, Latch addresses the issue of
+		  timeouts and flaky tests by including an analysis mode that
+		  provides feedback on timeouts and the flakiness of tests.
+		  To illustrate the expressiveness of Latch, we present
+		  testing scenarios representing unit testing, integration
+		  testing, and end-to-end testing. We evaluate the
+		  performance of Latch by testing a virtual machine against
+		  the WebAssembly specification, with a large test suite
+		  consisting of 10,213 tests running on an ESP32
+		  microcontroller. Our experience shows that the testing
+		  framework is expressive, reliable and reasonably fast,
+		  making it suitable to run large test suites on constrained
+		  devices. Furthermore, the debugger-like operations enable
+		  to closely mimic manual testing.},
+  keywords	= {Automated testing,Embedded devices,Flaky tests}
+}
+
+@Article{	  lauwaerts24:warduino,
+  title		= {{{WARDuino}}: {{An}} Embedded {{WebAssembly}} Virtual
+		  Machine},
+  shorttitle	= {{{WARDuino}}},
+  author	= {Lauwaerts, Tom and Singh, Robbert Gurdeep and Scholliers,
+		  Christophe},
+  year		= 2024,
+  month		= feb,
+  journal	= {Journal of Computer Languages},
+  pages		= {101268},
+  issn		= {2590-1184},
+  doi		= {10.1016/j.cola.2024.101268},
+  urldate	= {2024-02-13},
+  abstract	= {Creating IoT programs for resource-constrained
+		  microcontrollers differs significantly from conventional
+		  computer programming. Microcontrollers are traditionally
+		  programmed using low-level programming languages with poor
+		  debugging facilities. By contrast, general-purpose systems
+		  can be programmed with high-level languages, which make
+		  programming easier by providing many useful tools such as
+		  advanced debuggers, strong type systems, and/or automatic
+		  memory management. Most existing solutions for programming
+		  microcontrollers with high-level languages are strongly
+		  tied to a specific microcontroller architecture, which
+		  makes porting code difficult or impossible. In addition,
+		  compiling and flashing software onto a microcontroller is
+		  time-consuming, slowing down development. To solve these
+		  problems we present WARDuino, a WebAssembly virtual machine
+		  that runs on microcontrollers and provides WebAssembly
+		  primitives to control embedded hardware and IoT
+		  functionality. WARDuino runs programs written in a plethora
+		  of high-level languages that compile to WebAssembly. We
+		  give a general approach for language integration libraries
+		  to expose the peripherals and networking capabilities of
+		  the device following the idioms of the host language. To
+		  ease development, we extend WebAssembly with support for
+		  remote debugging and over-the-air reprogramming. WARDuino
+		  can remotely instruct a microcontroller to pause, to step,
+		  or to dump its state, and to replace local variables,
+		  functions or even the entire running program. We use the
+		  remote debugger of the virtual machine to create a visual
+		  debugging environment in VS Code for WARDuino, that can
+		  debug WebAssembly and AssemblyScript. Aside from these
+		  important tools, we provide a novel mechanism to handle
+		  asynchronous interrupts in WebAssembly, a fundamental
+		  building block for responsive embedded applications. Our
+		  extensions are implemented in the WARDuino virtual machine
+		  and presented as formal extensions to the WebAssembly
+		  operational semantics. We use the formalization to proof
+		  observational equivalence for the core debugger semantics.
+		  We compared the computational performance and memory size
+		  with native C code, Espruino, and WASM3 which compiles
+		  WebAssembly ahead-of-time. The comparison shows that
+		  WARDuino's performance is acceptable. Although WARDuino is
+		  on average 425.93 times slower than native code and 37.96
+		  times slower than WASM3, it outperforms the popular
+		  Espruino runtime by a factor of 11.66. Additionally, we
+		  show that WARDuino is fast enough to program traditional
+		  IoT applications that handle network and device interrupts
+		  with a classic smart lamp application written in
+		  AssemblyScript.},
+  keywords	= {Internet-of-Things,Language symbiosis,Virtual
+		  machine,WARDuino,WebAssembly}
+}
+
+@PhDThesis{	  lauwaerts25:foundations-for-constrained-debugging-techniques---finding-software-faults-in-constrained-environments-with-sound-out-of-place-and-multiverse-debugging-techniques,
+  title		= {{Foundations for constrained debugging techniques :
+		  finding software faults in constrained environments with
+		  sound out-of-place and multiverse debugging techniques}},
+  shorttitle	= {{Foundations for constrained debugging techniques}},
+  author	= {Lauwaerts, Tom},
+  year		= 2025,
+  eprint	= {1854/LU-01KFB658STR3F7MV4VQ552DC2F},
+  eprinttype	= {hdl},
+  urldate	= {2026-12-01},
+  abstract	= {Softwareontwikkeling voor microcontrollers---de kleine
+		  computers in IoT-apparaten zoals slimme thermostaten en
+		  fitness trackers---zijn complex en bijzonder lastig te
+		  debuggen. Traditionele methoden, zoals print-statement
+		  debugging en dure hardware-debuggers, zijn traag,
+		  omslachtig en bieden slechts beperkte functionaliteit.
+		  Daarbij brengen microcontrollers extra uitdagingen met zich
+		  mee: beperkte rekenkracht en geheugen, moeilijkheden bij
+		  instrumentatie, interrupt-gedreven gedrag, en de enorme
+		  hoeveelheid I/O operaties leidden makkelijk tot tot
+		  niet-deterministische bugs. Dit proefschrift introduceert
+		  nieuwe debuggingtechnieken die deze obstakels doorbreken en
+		  presenteerd deze in een nieuw formeel raanwerk. Het
+		  proefwerk bevat vier hoofdbijdragen. Ten eerste, een
+		  WebAssembly-gebaseerde virtuele machine WARDuino maakt
+		  remote debugging mogelijk zonder hardware-debugger en laat
+		  ontwikkelaars werken in talen als JavaScript of Rust. Ten
+		  tweede de stateful out-of-place debugger verplaatst zware
+		  taken naar de ontwikkelcomputer, waardoor geavanceerde
+		  technieken haalbaar worden en interrupt-gerelateerde
+		  verstoringen worden voorkomen. Ten derde, een multiverse
+		  debugger MIO maakt het betrouwbaar verkennen van alle
+		  uitvoeringspaden in I/O-intensieve programma's mogelijk
+		  door output effecten ongedaan te maken bij het achteruit
+		  stappen. Tot slot laat het Latch-framework grootschalige
+		  testuitvoering toe direct op microcontrollers door een
+		  nieuwe techniek, managed testing. Samen effenen deze
+		  bijdragen de weg naar krachtigere, flexibelere en
+		  praktischer debuggingtools voor embedded systemen.},
+  copyright	= {info:eu-repo/semantics/embargoedAccess},
+  langid	= {und},
+  school	= {Ghent University}
+}
+
+@Article{	  lauwaerts25:mio,
+  title		= {{{MIO}}: {{Multiverse Debugging}} in the {{Face}} of
+		  {{Input}}/{{Output}}},
+  shorttitle	= {{{MIO}}},
+  author	= {Lauwaerts, Tom and Steevens, Maarten and Scholliers,
+		  Christophe},
+  year		= 2025,
+  month		= oct,
+  journal	= {Proc. ACM Program. Lang. (OOPSLA)},
+  volume	= {9},
+  number	= {OOPSLA2},
+  pages		= {358:2396--358:2425},
+  doi		= {10.1145/3763136},
+  urldate	= {2026-01-13},
+  abstract	= {Debugging non-deterministic programs on microcontrollers
+		  is notoriously challenging, especially when bugs manifest
+		  in unpredictable, input-dependent execution paths. A recent
+		  approach, called multiverse debugging, makes it easier to
+		  debug non-deterministic programs by allowing programmers to
+		  explore all potential execution paths. Current multiverse
+		  debuggers enable both forward and backward traversal of
+		  program paths, and some facilitate jumping to any
+		  previously visited states, potentially branching into
+		  alternative execution paths within the state space.
+		  Unfortunately, debugging programs that involve input/output
+		  operations using existing multiverse debuggers can reveal
+		  inaccessible program states, i.e. states which are not
+		  encountered during regular execution. This can
+		  significantly hinder the debugging process, as the
+		  programmer may spend substantial time exploring and
+		  examining inaccessible program states, or worse, may
+		  mistakenly assume a bug is present in the code, when in
+		  fact, the issue is caused by the debugger. This paper
+		  presents a novel approach to multiverse debugging, which
+		  can accommodate a broad spectrum of input/output
+		  operations. We provide the semantics of our approach and
+		  prove the correctness of our debugger, ensuring that
+		  despite having support for a wide range of input/output
+		  operations the debugger will only explore those program
+		  states which can be reached during regular execution. We
+		  have developed a prototype, called MIO, leveraging the
+		  WARDuino WebAssembly virtual machine to demonstrate the
+		  feasibility and efficiency of our techniques. As a
+		  demonstration of the approach we highlight a color dial
+		  built with a Lego Mindstorms motor, and color sensor,
+		  providing a tangible example of how our approach enables
+		  multiverse debugging for programs running on an STM32
+		  microcontroller.}
+}
+
+@Article{	  ozkan26:debt,
+  title		= {{{DEBT}} 2025 -- {{Third Workshop}} on {{Future Debugging
+		  Techniques Preface}}: {{DEBT}} 2025 -- {{Third Workshop}}
+		  on {{Future Debugging Techniques}}},
+  shorttitle	= {{{DEBT}} 2025 -- {{Third Workshop}} on {{Future Debugging
+		  Techniques Preface}}},
+  author	= {Ozkan, Burcu Kulahcioglu and Lauwaerts, Tom},
+  year		= 2026,
+  journal	= {Journal of Object Technology},
+  volume	= {25},
+  number	= {1},
+  pages		= {1},
+  issn		= {1660-1769},
+  doi		= {10.5381/jot.2026.25.1.e3},
+  urldate	= {2026-12-01},
+  abstract	= {Welcome to DEBT'25: the third Workshop on Future Debugging
+		  Techniques, colocated with ECOOP 2025, which took place on
+		  July 4th, 2025, in Bergen, Norway. The goal of the DEBT
+		  workshop series is to gather researchers from all areas in
+		  the field of programming languages and software engineering
+		  to discuss novel ideas to define the debugging techniques
+		  and tools of the future.},
+  keywords	= {Bug,Case studies,Debugging,Visualisation}
+}
+
+@InProceedings{	  steevens24:concolic,
+  title		= {Concolic {{Multiverse Debugging}}},
+  entrysubtype	= {demo},
+  booktitle	= {Proceedings of the 2nd {{ACM International Workshop}} on
+		  {{Future Debugging Techniques}}},
+  author	= {Steevens, Maarten and Lauwaerts, Tom and Scholliers,
+		  Christophe},
+  year		= 2024,
+  month		= sep,
+  series	= {{{DEBT}} 2024},
+  pages		= {28--29},
+  publisher	= {Association for Computing Machinery},
+  address	= {New York, NY, USA},
+  doi		= {10.1145/3678720.3685318},
+  urldate	= {2026-05-11},
+  abstract	= {Developing and debugging software for microcontrollers can
+		  be rather challenging. Firstly, microcontrollers are often
+		  programmed in low-level languages. Secondly, debugging
+		  tools are often very limited or simply non-existent.
+		  Thirdly, the non-deterministic nature of connected sensors,
+		  makes it hard to reproduce bugs. These challenges make
+		  finding and reproducing bugs in microcontroller programs
+		  tedious. To overcome these challenges, we propose building
+		  a new debugger for microcontrollers based on the ideas of
+		  multiverse debugging, which allows exploring all
+		  non-deterministic execution paths of a program. Our
+		  approach builds upon two main ideas: Time Travel and
+		  Concolic Debugging. Time Travel Debugging allows developers
+		  to explore execution both forwards and backwards in time.
+		  Concolic Debugging allows a developer to debug a
+		  specifically chosen execution of a non-deterministic
+		  program. When doing so concolic execution is used to
+		  mitigate the problem of state explosion. We call our novel
+		  approach that combines these two techniques Concolic
+		  Multiverse Debugging. In this demo we present our prototype
+		  Concolic Multiverse Debugger for the WARDuino WebAssembly
+		  virtual machine. We show how this prototype can be used to
+		  debug an STM32 powered robot.},
+  isbn		= {979-8-4007-1110-7}
+}
+
+@InProceedings{	  steevens26:remote,
+  title		= {Remote {{Concolic Multiverse Debugging}}},
+  booktitle	= {40th {{European Conference}} on {{Object-Oriented
+		  Programming}} ({{ECOOP}} 2026)},
+  author	= {Steevens, Maarten and Lauwaerts, Tom and Scholliers,
+		  Christophe},
+  editor	= {Krebbers, Robbert and Silva, Alexandra},
+  year		= 2026,
+  series	= {European Conference on Object-Oriented Programming (ECOOP)},
+  volume	= {372},
+  pages		= {27:1--27:29},
+  publisher	= {Schloss Dagstuhl -- Leibniz-Zentrum f\"ur Informatik},
+  address	= {Dagstuhl, Germany},
+  issn		= {1868-8969},
+  doi		= {10.4230/LIPIcs.ECOOP.2026.27},
+  urldate	= {2026-12-01},
+  isbn		= {978-3-95977-423-9},
+  keywords	= {Embedded devices,Multiverse Debugging,WebAssembly},
+  abstract	= {Debugging nondeterministic programs is inherently
+		  difficult, particularly in microcontroller environments
+		  where execution paths can diverge unpredictably due to
+		  external sensor inputs. Traditional debugging techniques
+		  often fail to capture or reproduce this nondeterministic
+		  behavior effectively. Multiverse debugging has emerged as a
+		  compelling technique to debug nondeterministic programs,
+		  allowing developers to systematically explore all possible
+		  execution paths. Unfortunately, current multiverse
+		  debuggers are snapshot-based and most operate over a model
+		  of the program, which limits their use for debugging
+		  resource-constrained microcontrollers. Additionally,
+		  current multiverse debuggers, even ones specifically
+		  designed for microcontrollers suffer from state explosion
+		  making the state space overwhelming during debugging. To
+		  address these challenges, we introduce a trace-based
+		  multiverse debugger with a novel state-space reduction
+		  technique based on concolic execution. Our approach
+		  interleaves concolic analysis with live debugging to
+		  identify input values that define unique program paths.
+		  This hybrid technique efficiently prunes redundant paths
+		  from the state space while ensuring full code coverage.
+		  Unlike MIO, a recently published multiverse debugger for
+		  microcontrollers that focuses on IO consistency, our
+		  approach directly targets state explosion by leveraging
+		  concolic execution and uses a trace-based approach,
+		  significantly reducing the memory and communication
+		  overhead. We implemented a prototype using the WARDuino
+		  WebAssembly virtual machine on an STM32 microcontroller,
+		  demonstrating the feasibility and efficiency of our
+		  approach in real-world scenarios. Our results highlight
+		  substantial reductions in the state space compared to
+		  traditional multiverse debugging. This makes multiverse
+		  debugging more accessible and efficient for developers
+		  working with complex, nondeterministic programs running on
+		  microcontrollers.}
+}

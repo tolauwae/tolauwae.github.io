@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {useData} from "vitepress"
 import PageHeader from "./components/page-header.vue"
+import DetailFacts from "./components/detail-facts.vue"
 import ExternalArrowIcon from "./components/external-arrow-icon.vue"
 import {formatDate} from "./date"
 
@@ -48,22 +49,27 @@ const {frontmatter} = useData()
         :src="frontmatter.image"
         :alt="`Title slide for ${frontmatter.title}`"
       >
-      <dl class="presentation__facts">
+      <DetailFacts class="presentation__facts">
         <div><dt>Venue</dt><dd>{{ [frontmatter.venue, frontmatter.city].filter(Boolean).join(', ') }}</dd></div>
         <div><dt>Date</dt><dd>{{ formatDate(frontmatter.date) }}</dd></div>
         <div v-if="frontmatter.paper">
           <dt>Paper</dt>
           <dd>
             <a
-              class="presentation__publisher underline-link"
+              class="metadata-link"
               :href="frontmatter.paper"
-            >Publisher website <ExternalArrowIcon /></a>
+            >Publisher website&nbsp;<ExternalArrowIcon /></a>
           </dd>
         </div>
         <div v-if="frontmatter.proceedings">
-          <dt>Proceedings</dt><dd><a :href="frontmatter.proceedings">{{ frontmatter.proceedingsTitle || 'View proceedings' }} ↗</a></dd>
+          <dt>Proceedings</dt><dd>
+            <a
+              class="metadata-link"
+              :href="frontmatter.proceedings"
+            >{{ frontmatter.proceedingsTitle || 'View proceedings' }} ↗</a>
+          </dd>
         </div>
-      </dl>
+      </DetailFacts>
       <section class="presentation__abstract">
         <Content />
       </section>
@@ -144,42 +150,6 @@ const {frontmatter} = useData()
   transform: scale(1.02);
 }
 
-.presentation__facts {
-  grid-column: 3;
-  grid-row: 1;
-  align-self: start;
-  margin: 0 0 0 var(--space-6);
-  font-family: var(--sans-serif);
-  font-size: var(--font-size-metadata);
-}
-
-.presentation__facts div {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--space-4);
-  padding: var(--space-3) 0;
-  border-top: 1px solid var(--lines);
-}
-
-.presentation__facts dt { color: var(--text); }
-
-.presentation__facts dd {
-  min-width: 0;
-  margin: 0;
-  color: var(--subtext);
-  overflow-wrap: anywhere;
-}
-
-.presentation__facts a {
-  color: inherit;
-  background: transparent;
-  border-bottom: 1px solid currentcolor;
-}
-
-.presentation__facts a:hover { color: var(--text); }
-
-.presentation__facts .presentation__publisher { border: 0; }
-
 .presentation__abstract {
   grid-column: 2;
   grid-row: 2;
@@ -188,10 +158,6 @@ const {frontmatter} = useData()
 }
 
 @media (width > 62rem) {
-  .presentation__facts {
-    width: min(20rem, calc((100vw - var(--page-max-width)) / 2 + var(--sidebar-max-width) - var(--space-6) - var(--space-4)));
-  }
-
   .presentation-page--with-image .presentation__facts {
     margin-top: calc(var(--space-16) + var(--space-4));
   }
@@ -202,11 +168,6 @@ const {frontmatter} = useData()
   .presentation__facts,
   .presentation__abstract {
     grid-column: 1;
-  }
-
-  .presentation__facts {
-    grid-row: 2;
-    margin: var(--space-8) 0 0;
   }
 
   .presentation__abstract { grid-row: 3; }

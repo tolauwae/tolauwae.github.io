@@ -1,5 +1,7 @@
-# Latest papers
+# Adding papers
 
-The homepage loads the two most recent dated entries from Tom Lauwaerts's Google Scholar profile in Scholar's publication-date order. Each entry links to its Scholar citation page; the “View all” link opens the profile. Scholar's ordering and publication types are preserved, including preprints and editorials.
+Add or update entries in `data/personal.bib`. The site parses the bibliography during the build and generates the papers archive and a static detail page for each entry. No Google Scholar request is needed. The homepage shows the two latest entries by year and month; entries with no month sort after dated entries in the same year.
 
-The site is rebuilt monthly by the existing GitHub Pages workflow, and can also be rebuilt manually. If Scholar cannot be reached or its page cannot be parsed during a build, the loader logs a warning and uses the saved entries in `papers.data.ts`. Update that fallback when appropriate; it may become stale during an extended outage.
+Each entry needs a unique BibTeX key and title. Keys determine page URLs, so changing a key changes its URL. The parser supports BibTeX names, braces, LaTeX text, and standard month abbreviations. Add a DOI, URL, or Handle (`eprinttype = {hdl}` and `eprint`) for a publication link. Set `entrysubtype` to `demo` or `workshop` to label an entry as a demo or workshop paper; otherwise its BibTeX entry type determines the label. Optional fields such as abstract, venue, publisher, and keywords appear when present. Rebuild and deploy the site to publish changes.
+
+When adding or removing entries while the development server is running, restart it to regenerate the routes.

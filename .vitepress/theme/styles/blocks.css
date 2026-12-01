@@ -29,6 +29,7 @@ figure, .custom-block, div.vp-adaptive-theme, table {
     display: flex;
     gap: var(--space-4);
     color: var(--subtext);
+    font-family: var(--sans-serif);
     font-size: var(--font-size-metadata);
 }
 
@@ -40,6 +41,7 @@ figure, .custom-block, div.vp-adaptive-theme, table {
 
 .entry-list__description {
     color: var(--subtext);
+    font-family: var(--sans-serif);
     font-size: var(--tiny);
 }
 
@@ -213,4 +215,31 @@ th {
     .article__body .essay-disclosure__action::after { transition: none; }
 
     .article__body .essay-disclosure[open] > .essay-disclosure__body { animation: none; }
+}
+
+.metadata-link,
+.entry-list a.metadata-link,
+.detail-facts a.metadata-link {
+    display: inline;
+    padding: 0;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    transition: opacity 180ms ease;
+}
+
+.metadata-link:is(:hover, :focus-visible) {
+    background: transparent;
+    opacity: 0.5;
+}
+
+.metadata-link:focus-visible {
+    outline: 2px solid currentcolor;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .metadata-link { transition: none; }
 }

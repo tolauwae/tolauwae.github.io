@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {data as presentations} from "../../../presentations.data"
+import {data as presentations} from "../../../data/presentations.data"
 import ArrowIcon from "./arrow-icon.vue"
 import ArrowLink from "./arrow-link.vue"
 import PresentationThumbnail from "./presentation-thumbnail.vue"
@@ -45,7 +45,6 @@ const selectedPresentations = presentations.slice(0, 2)
         </a>
         <PresentationMeta
           class="selected-presentations__meta"
-          :type="presentation.frontmatter.type || 'Presentation'"
           :venue="presentation.frontmatter.venue"
           :venue-url="presentation.frontmatter.venueUrl"
           :date="presentation.frontmatter.date"
