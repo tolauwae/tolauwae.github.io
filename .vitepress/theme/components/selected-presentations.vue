@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {data as presentations} from "../../../presentations.data"
 import ArrowIcon from "./arrow-icon.vue"
-import {formatPresentationDate} from "../presentation-date"
+import {formatDate} from "../date"
 
 const selectedPresentations = presentations.slice(0, 2)
 </script>
@@ -41,13 +41,14 @@ const selectedPresentations = presentations.slice(0, 2)
           </span>
         </a>
         <div class="selected-presentations__meta home-feature-link__description">
+          <span class="presentation-tag">Presentation</span>
           <a
             v-if="presentation.frontmatter.venueUrl"
             class="selected-presentations__venue"
             :href="presentation.frontmatter.venueUrl"
           >{{ presentation.frontmatter.venue }}</a>
           <span v-else>{{ presentation.frontmatter.venue }}</span>
-          <span>{{ formatPresentationDate(presentation.frontmatter.date).replace(',', '') }}</span>
+          <span>{{ formatDate(presentation.frontmatter.date) }}</span>
         </div>
         <a
           class="home-feature-link fade-item"
@@ -117,9 +118,11 @@ const selectedPresentations = presentations.slice(0, 2)
 .selected-presentations__meta {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-1) var(--space-6);
   margin: var(--space-6) 0 var(--space-3);
   font-family: var(--sans-serif);
+  font-size: var(--font-size-metadata);
 }
 
 .selected-presentations__venue {

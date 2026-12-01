@@ -33,6 +33,7 @@ const recommendations = computed(() => {
 <template>
   <section
     class="footer-banner"
+    :class="{ 'footer-banner--home': variant === 'home' }"
     aria-labelledby="footer-banner-title"
   >
     <div
@@ -80,9 +81,18 @@ const recommendations = computed(() => {
         </div>
       </template>
       <template v-else>
-        <h2 id="footer-banner-title">
-          Keep reading
-        </h2>
+        <div>
+          <h2 id="footer-banner-title">
+            Keep reading
+          </h2>
+          <ArrowLink
+            class="view-all-link footer-banner__more"
+            href="/essays/"
+            aria-label="View all essays"
+          >
+            More essays
+          </ArrowLink>
+        </div>
         <div class="footer-banner__reading">
           <ul class="footer-banner__essays">
             <li
@@ -94,17 +104,10 @@ const recommendations = computed(() => {
                 :href="entry.essay.url"
               >
                 <span class="footer-banner__label">{{ entry.label }}</span>
-                <span class="footer-banner__title">{{ entry.essay.frontmatter.title }}</span>
+                <span class="footer-banner__title underline-link">{{ entry.essay.frontmatter.title }}</span>
               </a>
             </li>
           </ul>
-          <ArrowLink
-            class="view-all-link"
-            href="/essays/"
-            aria-label="View all essays"
-          >
-            View all
-          </ArrowLink>
         </div>
       </template>
     </div>
@@ -117,8 +120,9 @@ const recommendations = computed(() => {
   padding-block: var(--space-12);
   color: var(--text);
   background: var(--shallow);
-  border-top: 1px solid var(--lines);
 }
+
+.footer-banner--home { padding-bottom: var(--space-16); }
 
 .footer-banner__content {
   display: grid;
@@ -148,6 +152,8 @@ p {
   font-size: var(--tiny);
   line-height: 1.5;
 }
+
+.footer-banner__content--home p { font-family: var(--sans-serif); }
 
 .footer-banner__affiliations {
   display: flex;
@@ -197,14 +203,29 @@ a:focus-visible {
 
 .footer-banner__reading {
   --underline-thickness: 1px;
+
+  padding-left: var(--space-8);
+  border-left: 1px solid var(--lines);
 }
 
 .footer-banner__essays {
   display: grid;
   gap: var(--space-6);
-  margin: 0 0 var(--space-6);
+  margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.footer-banner__essays li + li {
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--lines);
+}
+
+@media (width > 50rem) {
+  .footer-banner__essays li + li {
+    margin-left: calc(-1 * var(--space-8));
+    padding-left: var(--space-8);
+  }
 }
 
 .footer-banner__essay {
@@ -219,38 +240,44 @@ a:focus-visible {
 
 .footer-banner__label {
   font-family: var(--sans-serif);
-  font-size: 0.875rem;
+  font-size: var(--font-size-metadata);
   color: var(--subtext);
 }
 
+.footer-banner__more { font-size: var(--font-size-metadata); }
+
 .footer-banner__title {
+  width: fit-content;
   font-family: var(--serif);
   font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.3;
 }
 
-.footer-banner__essay:hover .footer-banner__title {
-  text-decoration-line: underline;
-  text-decoration-thickness: var(--underline-thickness);
-  text-underline-offset: 0.2em;
-}
+.footer-banner__essay:is(:hover, :focus-visible) .footer-banner__title::after { width: 100%; }
 
 @media (width <= 34rem) {
   .footer-banner {
     padding-block: var(--space-8);
   }
 
+  .footer-banner--home { padding-bottom: var(--space-12); }
+
   .footer-banner__content {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
+  }
+
+  .footer-banner__reading {
+    padding: var(--space-6) 0 0;
+    border-top: 1px solid var(--lines);
+    border-left: 0;
   }
 
   .footer-banner__affiliations {
     flex-flow: row wrap;
     gap: var(--space-8);
     padding: var(--space-6) 0 0;
-    border-top: 1px solid var(--lines);
     border-left: 0;
   }
 }

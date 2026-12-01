@@ -72,7 +72,7 @@ const title = computed(() => frontmatter.value.title || sectionName.value)
 }
 
 .page-header-label {
-  font-size: var(--tiny);
+  font-size: var(--font-size-metadata);
 }
 
 @media (width <= 50rem) {

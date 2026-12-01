@@ -99,7 +99,7 @@ onUnmounted(() => {
               <div
                 v-for="group in groups"
                 :key="group.title"
-                class="site-nav__menu-group"
+                class="navigation-group"
               >
                 <h2>{{ group.title }}</h2>
                 <ul>
@@ -240,35 +240,6 @@ onUnmounted(() => {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-8);
   padding-block: var(--space-8);
-}
-
-.site-nav__menu-group h2 {
-  margin: 0 0 var(--space-4);
-  padding-bottom: var(--space-2);
-  color: var(--text);
-  font-family: var(--sans-serif);
-  font-size: 0.875rem;
-  font-weight: 400;
-  line-height: 1.3;
-  border-bottom: 1px solid var(--text);
-}
-
-.site-nav__menu-group ul {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.site-nav__menu-group a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  color: var(--surface);
-  font-family: var(--serif);
-  font-size: 1.125rem;
-  font-weight: 600;
 }
 
 .site-nav a:focus-visible {

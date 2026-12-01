@@ -1,35 +1,65 @@
+<script setup lang="ts">
+import ExternalArrowIcon from "./external-arrow-icon.vue"
+</script>
+
 <template>
   <footer class="site-footer patterned-surface">
     <div class="site-footer__content page-container">
-      <div class="site-footer__group site-footer__contact">
+      <div class="navigation-group site-footer__contact">
         <h2>Contact</h2>
 
         <ul>
-          <li><a href="mailto:tom.lauwaerts@vub.be">tom.lauwaerts@vub.be</a></li>
+          <li>
+            <a
+              class="underline-link"
+              href="mailto:tom.lauwaerts@vub.be"
+            >tom.lauwaerts@vub.be</a>
+          </li>
           <li>Pleinlaan 2, 1050 Brussels, Belgium</li>
         </ul>
       </div>
 
-      <div class="site-footer__group">
+      <div class="navigation-group">
         <h2>Elsewhere</h2>
         <ul>
-          <li><a href="https://scholar.google.com/citations?user=uHdt08sAAAAJ&hl=en&oi=ao">Google Scholar</a></li>
-          <li><a href="https://github.com/tolauwae">GitHub</a></li>
-          <li><a href="https://orcid.org/0000-0003-1262-8893">ORCID</a></li>
+          <li>
+            <a
+              class="underline-link"
+              href="https://scholar.google.com/citations?user=uHdt08sAAAAJ&hl=en&oi=ao"
+            >Google Scholar <ExternalArrowIcon /></a>
+          </li>
+          <li>
+            <a
+              class="underline-link"
+              href="https://github.com/tolauwae"
+            >GitHub <ExternalArrowIcon /></a>
+          </li>
+          <li>
+            <a
+              class="underline-link"
+              href="https://orcid.org/0000-0003-1262-8893"
+            >ORCID <ExternalArrowIcon /></a>
+          </li>
         </ul>
       </div>
 
-      <div class="site-footer__group">
+      <div class="navigation-group">
         <h2>About</h2>
         <ul>
           <li>
             <a
+              class="underline-link"
               href="/resume.pdf"
               target="_blank"
               rel="noopener"
-            >Curriculum vitae</a>
+            >Curriculum vitae <ExternalArrowIcon /></a>
           </li>
-          <li><a href="/colophon">Colophon</a></li>
+          <li>
+            <a
+              class="underline-link"
+              href="/colophon"
+            >Colophon</a>
+          </li>
         </ul>
       </div>
     </div>
@@ -45,7 +75,16 @@
   font-size: 0.875rem;
   line-height: 1.6;
   background: var(--mantle);
-  border-top: 1px solid var(--lines);
+}
+
+.site-footer :deep(.navigation-group h2) {
+  font-size: inherit;
+  font-weight: 700;
+}
+
+.site-footer :deep(.navigation-group li) {
+  font-size: inherit;
+  font-weight: 400;
 }
 
 .site-footer__content {
@@ -59,45 +98,13 @@
   margin-top: 0;
 }
 
-.site-footer__group {
-  min-width: 0;
-}
-
 a {
-  color: var(--subtext);
-  background: transparent;
-  border: 0;
-  text-decoration: none;
-  text-underline-offset: 0.25em;
   overflow-wrap: anywhere;
-}
-
-a:hover {
-  color: var(--surface);
-  background: transparent;
-  text-decoration: underline;
 }
 
 a:focus-visible {
   outline: 2px solid currentcolor;
   outline-offset: 4px;
-}
-
-h2 {
-  margin: 0 0 var(--space-4);
-  color: var(--surface);
-  font-family: var(--serif);
-  font-size: 1.125rem;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-ul {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 @media (width <= 50rem) {

@@ -59,12 +59,13 @@
 .research-introduction__content {
   align-self: center;
   padding: var(--space-12) var(--space-12) var(--space-12) var(--space-4);
+  font-family: var(--serif);
 }
 
 .research-introduction__content h2 {
   max-width: 18rem;
   margin: 0 0 var(--space-6);
-  font-family: var(--serif);
+  font-family: inherit;
   font-size: 2rem;
   line-height: 1.15;
 }

@@ -1,11 +1,9 @@
 <script setup lang="ts">
 import {useData} from "vitepress"
 import PageHeader from "./components/page-header.vue"
+import {formatDate} from "./date"
 
 const {frontmatter} = useData()
-const formatDate = (date: unknown) => new Intl.DateTimeFormat("en-GB", {
-  day: "2-digit", month: "long", year: "numeric", timeZone: "UTC",
-}).format(new Date(String(date)))
 </script>
 
 <template>
@@ -149,7 +147,7 @@ const formatDate = (date: unknown) => new Intl.DateTimeFormat("en-GB", {
   align-self: start;
   margin: 0 0 0 var(--space-6);
   font-family: var(--sans-serif);
-  font-size: 0.875rem;
+  font-size: var(--font-size-metadata);
 }
 
 .presentation__facts div {

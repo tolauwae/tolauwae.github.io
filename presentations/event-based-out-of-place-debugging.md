@@ -3,6 +3,7 @@ layout: presentation
 title: Event-Based Out-of-Place Debugging
 date: 2022-09-14
 venue: MPLR 2022
+type: Conference
 venueUrl: https://soft.vub.ac.be/mplr22/
 city: Brussels, Belgium
 description: How can we debug constrained devices using the resources of a more powerful machine?

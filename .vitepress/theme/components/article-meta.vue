@@ -1,22 +1,10 @@
 <script setup lang="ts">
 import {useData} from "vitepress"
 import AilBadge from "./ail-badge.vue"
+import {formatDate} from "../date"
 
 const {frontmatter} = useData()
 
-const dateFormatter = new Intl.DateTimeFormat("en-GB", {
-  day: "2-digit",
-  month: "long",
-  year: "numeric",
-  timeZone: "UTC",
-})
-
-function formatDate(value: unknown): string {
-  if (!value) return ""
-
-  const date = value instanceof Date ? value : new Date(String(value))
-  return Number.isNaN(date.getTime()) ? String(value) : dateFormatter.format(date)
-}
 </script>
 
 <template>
@@ -39,11 +27,11 @@ function formatDate(value: unknown): string {
 
 .article__metadata-content {
   padding-top: var(--space-8);
-  border-bottom: 2px solid var(--lines);
+  border-bottom: 1px solid var(--lines);
 }
 
 .metadata {
-  font-size: var(--tiny);
+  font-size: var(--font-size-metadata);
   line-height: 1.5;
 }
 

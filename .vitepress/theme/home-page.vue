@@ -130,6 +130,12 @@ function moveLink(direction: number) {
 </template>
 
 <style scoped>
+.home :deep(.entry-list__meta),
+.home :deep(.entry-list__description),
+.home :deep(.home-feature-link__description) {
+  font-family: var(--sans-serif);
+}
+
 section {
     margin-bottom: var(--space-8);
 }

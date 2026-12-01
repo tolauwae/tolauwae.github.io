@@ -18,6 +18,12 @@ const fallbackPapers: Paper[] = [
     authors: "BK Ozkan, T Lauwaerts",
     year: "2026",
   },
+  {
+    title: "Remote Concolic Multiverse Debugging (Artifact)",
+    url: "https://doi.org/10.4230/DARTS.12.1.11",
+    authors: "M Steevens, T Lauwaerts, C Scholliers",
+    year: "2026",
+  },
 ]
 
 function parsePapers(html: string): Paper[] {
@@ -61,7 +67,7 @@ function parsePapers(html: string): Paper[] {
     },
   }, {decodeEntities: true})
   parser.end(html)
-  return papers.slice(0, 2)
+  return papers.slice(0, 3)
 }
 
 export default {
@@ -70,7 +76,7 @@ export default {
       const response = await fetch(scholarProfile, {signal: AbortSignal.timeout(10000)})
       if (!response.ok) throw new Error(`Scholar returned HTTP ${response.status}`)
       const papers = parsePapers(await response.text())
-      if (papers.length < 2) throw new Error("Scholar returned fewer than two dated entries")
+      if (papers.length < 3) throw new Error("Scholar returned fewer than three dated entries")
       return papers
     } catch (error) {
       console.warn("Could not load Google Scholar; using saved publication details:", error)

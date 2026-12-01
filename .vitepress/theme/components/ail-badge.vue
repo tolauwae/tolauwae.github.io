@@ -63,7 +63,7 @@ const normalizedLevel = computed(() => {
   align-items: center;
   gap: var(--space-1);
   padding: 0 var(--space-1) 0 0;
-  font-size: 0.875rem;
+  font-size: var(--font-size-metadata);
   line-height: 1.35;
   border: 1px solid var(--subtext);
   border-radius: var(--badge-radius);

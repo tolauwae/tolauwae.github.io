@@ -1,16 +1,11 @@
 <script setup lang="ts">
 import {computed} from "vue"
 import {data as essays} from "../../../essays.data"
+import {formatDate} from "../date"
 
 const props = defineProps<{limit?: number}>()
 const visibleEssays = computed(() => props.limit ? essays.slice(0, props.limit) : essays)
 
-const formatDate = (date: unknown) => new Intl.DateTimeFormat("en-GB", {
-  day: "2-digit",
-  month: "long",
-  year: "numeric",
-  timeZone: "UTC",
-}).format(new Date(String(date)))
 </script>
 
 <template>

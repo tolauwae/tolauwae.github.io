@@ -29,7 +29,7 @@ figure, .custom-block, div.vp-adaptive-theme, table {
     display: flex;
     gap: var(--space-4);
     color: var(--subtext);
-    font-size: var(--tiny);
+    font-size: var(--font-size-metadata);
 }
 
 .entry-list__title {

@@ -3,6 +3,7 @@ layout: presentation
 title: 'MIO: Multiverse Debugging in the Face of Input/Output'
 date: 2025-10-17
 venue: OOPSLA 2025
+type: Conference
 venueUrl: https://2025.splashcon.org/track/OOPSLA
 city: Singapore
 description: What happens when you rewind a program that has already interacted with the physical world?

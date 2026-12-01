@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {data as presentations} from "../../../presentations.data"
-import {formatPresentationDate} from "../presentation-date"
+import {formatDate} from "../date"
 </script>
 
 <template>
@@ -34,10 +34,18 @@ import {formatPresentationDate} from "../presentation-date"
         </span>
         <span class="presentation-list__content fade-item__content">
           <span class="presentation-list__meta">
+            <span
+              v-if="presentation.frontmatter.type"
+              class="presentation-tag"
+            >{{ presentation.frontmatter.type }}</span>
             <span>{{ presentation.frontmatter.venue }}</span>
-            <span>{{ formatPresentationDate(presentation.frontmatter.date) }}</span>
+            <span>{{ formatDate(presentation.frontmatter.date) }}</span>
           </span>
           <span class="presentation-list__title">{{ presentation.frontmatter.title }}</span>
+          <span
+            v-if="presentation.frontmatter.description"
+            class="presentation-list__description"
+          >{{ presentation.frontmatter.description }}</span>
         </span>
       </a>
     </li>
@@ -124,10 +132,11 @@ import {formatPresentationDate} from "../presentation-date"
 .presentation-list__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1) var(--space-4);
+  align-items: center;
+  gap: var(--space-1) var(--space-6);
   color: var(--subtext);
   font-family: var(--sans-serif);
-  font-size: 0.875rem;
+  font-size: var(--font-size-metadata);
 }
 
 .presentation-list__title {
@@ -135,6 +144,11 @@ import {formatPresentationDate} from "../presentation-date"
   font-size: 1.4rem;
   font-weight: bold;
   line-height: 1.15;
+}
+
+.presentation-list__description {
+  color: var(--subtext);
+  line-height: 1.5;
 }
 
 @media (width <= 34rem) {
