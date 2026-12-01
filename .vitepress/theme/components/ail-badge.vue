@@ -13,41 +13,36 @@ const normalizedLevel = computed(() => {
 </script>
 
 <template>
-  <span
-    class=""
-    tabindex="0"
+  <a
+    class="hide-link ail-badge"
     :aria-describedby="tooltipId"
+    target="_blank"
+    href="https://danielmiessler.com/blog/ai-influence-level-ail"
   >
-    <a
-      class="hide-link ail-badge"
-      target="_blank"
-      href="https://danielmiessler.com/blog/ai-influence-level-ail"
+    <span class="ail-badge__label">AIL</span>
+    <b>{{ level }}</b>
+    <svg
+      v-for="marker in 5"
+      :key="marker"
+      class="ail-badge__marker"
+      :class="{ inactive: marker > normalizedLevel }"
+      viewBox="0 0 6 4"
+      aria-hidden="true"
     >
-      <span class="ail-badge__label">AIL</span>
-      <b>{{ level }}</b>
-      <svg
-        v-for="marker in 5"
-        :key="marker"
-        class="ail-badge__marker"
-        :class="{ inactive: marker > normalizedLevel }"
-        viewBox="0 0 6 4"
-        aria-hidden="true"
-      >
-        <rect
-          width="6"
-          height="4"
-          rx="2"
-        />
-      </svg>
-      <span
-        :id="tooltipId"
-        class="ail-badge__tooltip"
-        role="tooltip"
-      >
-        AI Influence Level (AIL) v2.0
-      </span>
-    </a>
-  </span>
+      <rect
+        width="6"
+        height="4"
+        rx="2"
+      />
+    </svg>
+    <span
+      :id="tooltipId"
+      class="ail-badge__tooltip"
+      role="tooltip"
+    >
+      AI Influence Level (AIL) v2.0
+    </span>
+  </a>
 </template>
 
 <style scoped>
@@ -118,9 +113,9 @@ const normalizedLevel = computed(() => {
     background: inherit;
 }
 
-.ail-badge:hover,
 .ail-badge:focus-visible {
-  outline: none;
+  outline: 2px solid currentcolor;
+  outline-offset: 3px;
 }
 
 .ail-badge:hover .ail-badge__tooltip,

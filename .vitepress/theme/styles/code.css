@@ -52,6 +52,8 @@ pre {
     text-align: right;
 }
 
+.vp-code .line span { color: var(--shiki-light, inherit); }
+
 .has-focused-lines .line:not(.has-focus),
 .has-focused-lines .line:not(.has-focus) span {
     color: var(--subtext);
@@ -72,19 +74,6 @@ div[class*="language-"] {
     background-color: var(--shallow);
     border-radius: var(--space-2);
     box-sizing: border-box;
-}
-
-.vp-code span[style*="--shiki-light:#D73A49"] {
-    color: var(--teal); /* var(--shiki-light, inherit); */
-}
-
-.vp-code span[style*="--shiki-light:#6F42C1"] {
-    color: color-mix(in srgb, rgb(48 106 194) 80%, black 20%);
-}
-
-/* Comments */
-.vp-code span[style*="--shiki-light:#6A737D"] {
-    color: var(--subtext);
 }
 
 div[class*="language-"] > .lang, button.copy {

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {useData} from "vitepress"
 import PageHeader from "./components/page-header.vue"
+import ExternalArrowIcon from "./components/external-arrow-icon.vue"
 import {formatDate} from "./date"
 
 const {frontmatter} = useData()
@@ -10,26 +11,24 @@ const {frontmatter} = useData()
   <article :class="{ 'presentation-page--with-image': frontmatter.image }">
     <PageHeader>
       <template #before-title>
-        <div class="presentation__link-container">
+        <div
+          v-if="frontmatter.slides"
+          class="presentation__link-container"
+        >
           <a
             class="presentation__slides underline-link"
             :href="frontmatter.slides"
             target="_self"
           >
             Online presentation
-            <svg
-              viewBox="0 0 16 16"
-              aria-hidden="true"
-            >
-              <path d="M4 12 12 4M4 4h8v8" />
-            </svg>
+            <ExternalArrowIcon />
           </a>
         </div>
       </template>
     </PageHeader>
     <div class="presentation content-grid">
       <a
-        v-if="frontmatter.image"
+        v-if="frontmatter.image && frontmatter.slides"
         class="presentation__image-link"
         :href="frontmatter.slides"
         target="_self"
@@ -42,6 +41,13 @@ const {frontmatter} = useData()
           :alt="`Title slide for ${frontmatter.title}`"
         >
       </a>
+      <img
+        v-else-if="frontmatter.image"
+        class="presentation__image presentation__image-link"
+        :class="{ 'slide-image--bordered': frontmatter.imageBorder }"
+        :src="frontmatter.image"
+        :alt="`Title slide for ${frontmatter.title}`"
+      >
       <dl class="presentation__facts">
         <div><dt>Venue</dt><dd>{{ [frontmatter.venue, frontmatter.city].filter(Boolean).join(', ') }}</dd></div>
         <div><dt>Date</dt><dd>{{ formatDate(frontmatter.date) }}</dd></div>
@@ -51,10 +57,7 @@ const {frontmatter} = useData()
             <a
               class="presentation__publisher underline-link"
               :href="frontmatter.paper"
-            >Publisher website <svg
-              viewBox="0 0 16 16"
-              aria-hidden="true"
-            ><path d="M4 12 12 4M4 4h8v8" /></svg></a>
+            >Publisher website <ExternalArrowIcon /></a>
           </dd>
         </div>
         <div v-if="frontmatter.proceedings">

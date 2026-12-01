@@ -52,7 +52,7 @@ onUnmounted(() => titleObserver?.disconnect())
         :title="title"
       >{{ title }}</span>
     </SecondaryBar>
-    <main class="article__main">
+    <div class="article__main">
       <ArticleMeta />
       <section
         ref="contentRef"
@@ -61,7 +61,7 @@ onUnmounted(() => titleObserver?.disconnect())
         <TableOfContent />
         <Content class="article__body content-grid-prose-and-notes" />
       </section>
-    </main>
+    </div>
   </article>
 </template>
 
@@ -183,7 +183,9 @@ onUnmounted(() => titleObserver?.disconnect())
     border: 0;
   }
   .article__body :deep(.margin-note-group) { padding-left: var(--space-4); }
-  .article__body :deep(.footnote-backref) { display: none; }
+
+  .article__body :deep(.margin-notes--ready .footnote-backref),
+  .article__body :deep(.margin-notes--measuring .footnote-backref) { display: none; }
 
   .article__body :deep(.margin-notes--measuring),
   .article__body :deep(.margin-notes--ready) {

@@ -98,14 +98,17 @@ function moveLink(direction: number) {
         class="home__section section__fullwidth"
         aria-labelledby="essays-heading"
       >
-        <span
-          id="essays-heading"
-          class="section-heading"
-        ><h3>Latest Essays</h3><ArrowLink
-          class="home__more view-all-link"
-          href="/essays/"
-          aria-label="View all essays"
-        >View all</ArrowLink></span>
+        <div class="section-heading">
+          <h3 id="essays-heading">
+            Latest Essays
+          </h3><ArrowLink
+            class="home__more view-all-link"
+            href="/essays/"
+            aria-label="View all essays"
+          >
+            View all
+          </ArrowLink>
+        </div>
         <EssayList :limit="2" />
       </section>
     </div>
@@ -115,14 +118,17 @@ function moveLink(direction: number) {
         class="home__section section__fullwidth"
         aria-labelledby="papers-heading"
       >
-        <span
-          id="papers-heading"
-          class="section-heading"
-        ><h3>Latest Papers</h3><ArrowLink
-          class="home__more view-all-link"
-          href="https://scholar.google.com/citations?user=uHdt08sAAAAJ&hl=en&oi=ao"
-          aria-label="View all papers on Google Scholar"
-        >View all</ArrowLink></span>
+        <div class="section-heading">
+          <h3 id="papers-heading">
+            Latest Papers
+          </h3><ArrowLink
+            class="home__more view-all-link"
+            href="https://scholar.google.com/citations?user=uHdt08sAAAAJ&hl=en&oi=ao"
+            aria-label="View all papers on Google Scholar"
+          >
+            View all
+          </ArrowLink>
+        </div>
         <PaperList />
       </section>
     </div>
@@ -181,7 +187,7 @@ section {
 
 .home__navigation ul {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
   gap: var(--space-4);
   margin: 0;
   padding: 0;
@@ -192,19 +198,6 @@ section {
 
 .section__fullwidth {
   grid-column: 1 / -1;
-}
-
-.home__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-6);
-}
-
-.home__links a {
-  background: transparent;
-  font-size: var(--tiny);
-  border-bottom: none;
-  border-bottom: 1px solid white;
 }
 
 .home__more {

@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import ExternalArrowIcon from "./external-arrow-icon.vue"
+</script>
+
 <template>
   <section
     class="research-introduction"
@@ -22,12 +26,7 @@
           aria-label="Curriculum vitae (opens in a new tab)"
         >
           Curriculum vitae
-          <svg
-            viewBox="0 0 16 16"
-            aria-hidden="true"
-          >
-            <path d="M4 12 12 4M4 4h8v8" />
-          </svg>
+          <ExternalArrowIcon />
         </a>
       </div>
       <img

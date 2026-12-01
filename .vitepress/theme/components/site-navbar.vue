@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from "vue"
 import { useData } from "vitepress"
-import {homeLinks} from "../home-links"
+import {homeLinkGroups as groups} from "../home-links"
 import ExternalArrowIcon from "./external-arrow-icon.vue"
 
 const { page } = useData()
@@ -12,10 +12,7 @@ const navbar = ref<HTMLElement | null>(null)
 const exploreButton = ref<HTMLButtonElement | null>(null)
 const exploreMenu = ref<HTMLElement | null>(null)
 let menuObserver: ResizeObserver | undefined
-const groups = ["Content", "About"].map(title => ({
-  title,
-  links: homeLinks.filter(link => link.group === title),
-}))
+
 
 function openOnHover(event: PointerEvent) {
   if (event.pointerType !== "touch") exploreOpen.value = true

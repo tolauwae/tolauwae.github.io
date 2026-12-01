@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {data as presentations} from "../../../presentations.data"
-import {formatDate} from "../date"
+import PresentationThumbnail from "./presentation-thumbnail.vue"
+import PresentationMeta from "./presentation-meta.vue"
 </script>
 
 <template>
@@ -17,30 +18,17 @@ import {formatDate} from "../date"
         class="presentation-list__link fade-item"
         :href="presentation.url"
       >
-        <span
-          class="presentation-list__image"
-          :class="{ 'slide-image--bordered': presentation.frontmatter.image && presentation.frontmatter.imageBorder }"
-        >
-          <img
-            v-if="presentation.frontmatter.image"
-            :src="presentation.frontmatter.image"
-            :alt="`Title slide for ${presentation.frontmatter.title}`"
-            loading="lazy"
-          >
-          <span
-            v-else
-            aria-hidden="true"
-          >Presentation</span>
-        </span>
+        <PresentationThumbnail
+          :image="presentation.frontmatter.image"
+          :image-border="presentation.frontmatter.imageBorder"
+          :title="presentation.frontmatter.title"
+        />
         <span class="presentation-list__content fade-item__content">
-          <span class="presentation-list__meta">
-            <span
-              v-if="presentation.frontmatter.type"
-              class="presentation-tag"
-            >{{ presentation.frontmatter.type }}</span>
-            <span>{{ presentation.frontmatter.venue }}</span>
-            <span>{{ formatDate(presentation.frontmatter.date) }}</span>
-          </span>
+          <PresentationMeta
+            :type="presentation.frontmatter.type"
+            :venue="presentation.frontmatter.venue"
+            :date="presentation.frontmatter.date"
+          />
           <span class="presentation-list__title">{{ presentation.frontmatter.title }}</span>
           <span
             v-if="presentation.frontmatter.description"
@@ -100,22 +88,6 @@ import {formatDate} from "../date"
   outline-offset: 4px;
 }
 
-.presentation-list__image {
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  aspect-ratio: 16 / 9;
-  color: var(--subtext);
-  background: var(--mantle);
-}
-
-.presentation-list__image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center bottom;
-}
-
 .presentation-list__content {
   display: flex;
   flex-direction: column;
@@ -127,16 +99,6 @@ import {formatDate} from "../date"
 .presentation-list__empty {
   color: var(--subtext);
   font-size: var(--tiny);
-}
-
-.presentation-list__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1) var(--space-6);
-  color: var(--subtext);
-  font-family: var(--sans-serif);
-  font-size: var(--font-size-metadata);
 }
 
 .presentation-list__title {

@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import {data as presentations} from "../../../presentations.data"
 import ArrowIcon from "./arrow-icon.vue"
-import {formatDate} from "../date"
+import ArrowLink from "./arrow-link.vue"
+import PresentationThumbnail from "./presentation-thumbnail.vue"
+import PresentationMeta from "./presentation-meta.vue"
 
 const selectedPresentations = presentations.slice(0, 2)
 </script>
@@ -9,8 +11,19 @@ const selectedPresentations = presentations.slice(0, 2)
 <template>
   <section
     class="selected-presentations page-container"
-    aria-label="Presentations"
+    aria-labelledby="presentations-heading"
   >
+    <div class="section-heading">
+      <h3 id="presentations-heading">
+        Presentations
+      </h3><ArrowLink
+        class="selected-presentations__more view-all-link"
+        href="/presentations/"
+        aria-label="View all presentations"
+      >
+        View all
+      </ArrowLink>
+    </div>
     <ul
       v-if="selectedPresentations.length"
       class="selected-presentations__list"
@@ -24,32 +37,19 @@ const selectedPresentations = presentations.slice(0, 2)
           :href="presentation.url"
           :aria-label="`View presentation: ${presentation.frontmatter.title}`"
         >
-          <span
-            class="selected-presentations__image"
-            :class="{ 'slide-image--bordered': presentation.frontmatter.image && presentation.frontmatter.imageBorder }"
-          >
-            <img
-              v-if="presentation.frontmatter.image"
-              :src="presentation.frontmatter.image"
-              :alt="`Title slide for ${presentation.frontmatter.title}`"
-              loading="lazy"
-            >
-            <span
-              v-else
-              aria-hidden="true"
-            >Presentation</span>
-          </span>
+          <PresentationThumbnail
+            :image="presentation.frontmatter.image"
+            :image-border="presentation.frontmatter.imageBorder"
+            :title="presentation.frontmatter.title"
+          />
         </a>
-        <div class="selected-presentations__meta home-feature-link__description">
-          <span class="presentation-tag">Presentation</span>
-          <a
-            v-if="presentation.frontmatter.venueUrl"
-            class="selected-presentations__venue"
-            :href="presentation.frontmatter.venueUrl"
-          >{{ presentation.frontmatter.venue }}</a>
-          <span v-else>{{ presentation.frontmatter.venue }}</span>
-          <span>{{ formatDate(presentation.frontmatter.date) }}</span>
-        </div>
+        <PresentationMeta
+          class="selected-presentations__meta"
+          :type="presentation.frontmatter.type || 'Presentation'"
+          :venue="presentation.frontmatter.venue"
+          :venue-url="presentation.frontmatter.venueUrl"
+          :date="presentation.frontmatter.date"
+        />
         <a
           class="home-feature-link fade-item"
           :href="presentation.url"
@@ -74,12 +74,17 @@ const selectedPresentations = presentations.slice(0, 2)
 <style scoped>
 .selected-presentations { padding-block: var(--space-8); }
 
+.selected-presentations__more {
+  margin: auto 0;
+  justify-self: end;
+}
+
 .selected-presentations__list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-8);
   margin: 0;
-  padding: 0;
+  padding: var(--space-6) 0 0;
   list-style: none;
 }
 
@@ -103,7 +108,10 @@ const selectedPresentations = presentations.slice(0, 2)
   display: block;
   background: transparent;
   border: 0;
+  transition: opacity 180ms ease;
 }
+
+.selected-presentations__image-link:is(:hover, :focus-visible) { opacity: 0.5; }
 
 .selected-presentations__image-link:hover { background: transparent; }
 
@@ -116,47 +124,11 @@ const selectedPresentations = presentations.slice(0, 2)
 .selected-presentations__image-link:is(:hover, :focus-visible) ~ .home-feature-link .home-feature-link__arrow { opacity: 1; }
 
 .selected-presentations__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1) var(--space-6);
   margin: var(--space-6) 0 var(--space-3);
-  font-family: var(--sans-serif);
-  font-size: var(--font-size-metadata);
 }
 
-.selected-presentations__venue {
-  color: inherit;
-  background: transparent;
-  border: 0;
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-  transition: opacity 180ms ease;
-}
-
-.selected-presentations__venue:hover { background: transparent; }
-
-.selected-presentations__venue:is(:hover, :focus-visible) { opacity: 0.5; }
-
-.selected-presentations__venue:focus-visible {
-  outline: 2px solid currentcolor;
-  outline-offset: 3px;
-}
-
-.selected-presentations__image {
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  aspect-ratio: 16 / 9;
-  color: var(--subtext);
-  background: var(--shallow);
-}
-
-.selected-presentations__image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center bottom;
+@media (prefers-reduced-motion: reduce) {
+  .selected-presentations__image-link { transition: none; }
 }
 
 @media (width <= 34rem) {
@@ -164,7 +136,4 @@ const selectedPresentations = presentations.slice(0, 2)
   .selected-presentations__list li + li { display: none; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .selected-presentations__venue { transition: none; }
-}
 </style>

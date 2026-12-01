@@ -68,9 +68,7 @@ onUnmounted(() => {
 
 const footerBanner = computed(() => {
   if (frontmatter.value.home) return 'home'
-  if (page.value.relativePath.startsWith('essays/')
-    && !page.value.relativePath.endsWith('/index.md')
-    && (frontmatter.value.layout === 'article' || frontmatter.value.article)) return 'essay'
+  if (frontmatter.value.layout === 'article' || frontmatter.value.article) return 'essay'
   return undefined
 })
 </script>
@@ -103,9 +101,9 @@ const footerBanner = computed(() => {
         </PageHeader>
       </section>
       <HomePage v-else-if="frontmatter.home" />
-      <PresentationsOverview v-else-if="page.relativePath === 'presentations/index.md'" />
+      <PresentationsOverview v-else-if="frontmatter.layout === 'presentations-overview'" />
       <PresentationPage v-else-if="frontmatter.layout === 'presentation'" />
-      <div v-else-if="page.relativePath === 'essays/index.md'">
+      <div v-else-if="frontmatter.layout === 'essays-overview'">
         <OverviewPage />
       </div>
       <div v-else-if="frontmatter.layout === 'article' || frontmatter.article">

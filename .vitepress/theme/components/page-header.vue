@@ -10,7 +10,7 @@ const pathParts = computed(() => page.value.relativePath.split("/"))
 const directoryName = computed(() => pathParts.value.at(-2) ?? "")
 const sectionName = computed(() => directoryName.value.charAt(0).toUpperCase() + directoryName.value.slice(1))
 const isOverview = computed(() => props.variant === "overview")
-const title = computed(() => frontmatter.value.title || sectionName.value)
+const title = computed(() => frontmatter.value.title || page.value.title || sectionName.value)
 </script>
 
 <template>

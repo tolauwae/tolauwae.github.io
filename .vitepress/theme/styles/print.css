@@ -11,6 +11,11 @@
     display: none !important;
   }
 
+  .home__intro h1 {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   .page-header-label {
     display: none !important;
   }

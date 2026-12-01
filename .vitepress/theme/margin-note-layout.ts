@@ -7,6 +7,7 @@ export function useMarginNoteLayout() {
   let layoutFrame: number | undefined
   let resizeObserver: ResizeObserver | undefined
   let isMounted = false
+  const warnedMissingReferences = new Set<string>()
 
   function resetMarginNoteLayout(): void {
     const content = contentRef.value
@@ -39,17 +40,8 @@ export function useMarginNoteLayout() {
     const notes = body?.querySelector<HTMLElement>(":scope > div > .margin-notes")
     if (!content || !body || !markdown || !notes) return
     const groups = Array.from(notes.querySelectorAll<HTMLElement>(":scope > .margin-note-group"))
-    const layoutMode = getComputedStyle(content).getPropertyValue("--margin-note-layout").trim()
-    if (layoutMode !== "sidebar") {
-      notes.hidden = false
-      for (const group of groups) {
-        group.hidden = false
-        group.classList.remove("margin-note-group--revealed")
-      }
-      resetMarginNoteLayout()
-      return
-    }
-    const references = new Map<HTMLElement, HTMLElement[]>()
+    const references = new Map<HTMLElement, HTMLElement>()
+    let missingReference = false
     const noteAnchors = Array.from(content.querySelectorAll<HTMLElement>(".footnote-ref a[id]"))
     for (const group of groups) {
       const referenceId = group.dataset.marginNoteRef
@@ -61,13 +53,33 @@ export function useMarginNoteLayout() {
         }
         return anchor.getClientRects().length > 0
       })
-      references.set(group, visible)
+      if (!anchors.length) {
+        missingReference = true
+        const key = `${route.path}:${referenceId}`
+        if (import.meta.env.DEV && !warnedMissingReferences.has(key)) {
+          console.warn(`Margin note has no matching reference: ${referenceId || "(missing id)"}`)
+          warnedMissingReferences.add(key)
+        }
+      }
+      if (visible[0]) references.set(group, visible[0])
       const wasHidden = group.hidden
       group.hidden = anchors.length > 0 && visible.length === 0
       if (group.hidden) group.classList.remove("margin-note-group--revealed")
       else if (wasHidden) group.classList.add("margin-note-group--revealed")
     }
+    if (missingReference) {
+      notes.hidden = false
+      for (const group of groups) group.hidden = false
+      resetMarginNoteLayout()
+      return
+    }
     notes.hidden = groups.length > 0 && groups.every((group) => group.hidden)
+    const layoutMode = getComputedStyle(content).getPropertyValue("--margin-note-layout").trim()
+    if (layoutMode !== "sidebar") {
+      for (const group of groups) group.classList.remove("margin-note-group--revealed")
+      resetMarginNoteLayout()
+      return
+    }
     if (notes.hidden) {
       resetMarginNoteLayout()
       return
@@ -81,15 +93,14 @@ export function useMarginNoteLayout() {
     let previousBottom = 0
     const offsets: Array<[HTMLElement, number]> = []
 
-    for (const group of groups) {
-      if (group.hidden) continue
-      const anchor = references.get(group)?.[0]
-      if (!anchor || !content.contains(anchor)) {
-        notes.classList.remove("margin-notes--measuring")
-        return
-      }
+    const anchoredGroups = groups.flatMap((group) => {
+      const anchor = references.get(group)
+      if (group.hidden || !anchor) return []
       const paragraph = anchor.closest<HTMLElement>("p")
-      const anchorTop = (paragraph ?? anchor).getBoundingClientRect().top - markdownRect.top
+      return [{ group, anchorTop: (paragraph ?? anchor).getBoundingClientRect().top - markdownRect.top }]
+    }).sort((a, b) => a.anchorTop - b.anchorTop)
+
+    for (const { group, anchorTop } of anchoredGroups) {
       const top = Math.max(anchorTop, previousBottom + spacing)
       offsets.push([group, top])
       previousBottom = top + group.getBoundingClientRect().height
@@ -112,8 +123,23 @@ export function useMarginNoteLayout() {
     })
   }
 
-  watch(() => route.path, () => {
+  function observeContent(): void {
+    resizeObserver?.disconnect()
+    const content = contentRef.value
+    if (!content || !resizeObserver) return
+    resizeObserver.observe(content)
+    const body = content.querySelector<HTMLElement>(".article__body")
+    const markdown = body?.querySelector<HTMLElement>(":scope > div")
+    const notes = body?.querySelector<HTMLElement>(":scope > div > .margin-notes")
+    if (markdown) resizeObserver.observe(markdown)
+    if (notes) resizeObserver.observe(notes)
+  }
+
+  watch(() => route.path, async () => {
     resetMarginNoteLayout()
+    await nextTick()
+    if (!isMounted) return
+    observeContent()
     scheduleMarginNoteLayout()
   })
 
@@ -123,14 +149,7 @@ export function useMarginNoteLayout() {
     window.addEventListener("essay-disclosure-print", layoutMarginNotes)
     window.addEventListener("resize", scheduleMarginNoteLayout)
     resizeObserver = new ResizeObserver(scheduleMarginNoteLayout)
-    if (contentRef.value) {
-      resizeObserver.observe(contentRef.value)
-      const body = contentRef.value.querySelector<HTMLElement>(".article__body")
-      const markdown = body?.querySelector<HTMLElement>(":scope > div")
-      const notes = body?.querySelector<HTMLElement>(":scope > div > .margin-notes")
-      if (markdown) resizeObserver.observe(markdown)
-      if (notes) resizeObserver.observe(notes)
-    }
+    observeContent()
     scheduleMarginNoteLayout()
   })
 
