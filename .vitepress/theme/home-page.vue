@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {ref} from "vue"
+import {useData} from "vitepress"
 import EssayList from "./components/essay-list.vue"
 import PageHeader from "./components/page-header.vue"
 import ArrowLink from "./components/arrow-link.vue"
@@ -9,6 +10,7 @@ import ArrowIcon from "./components/arrow-icon.vue"
 import PaperList from "./components/paper-list.vue"
 import {homeLinks as quickLinks} from "./home-links"
 
+const {site} = useData()
 const linksCarousel = ref<HTMLElement | null>(null)
 const activeLink = ref(0)
 
@@ -36,7 +38,7 @@ function moveLink(direction: number) {
   <section class="home">
     <PageHeader variant="overview">
       <div class="home__intro">
-        <h1>Tom Lauwaerts</h1>
+        <h1>{{ site.title }}</h1>
       </div>
     </PageHeader>
 

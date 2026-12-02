@@ -4,7 +4,7 @@ import { useData } from "vitepress"
 import {homeLinkGroups as groups} from "../home-links"
 import ExternalArrowIcon from "./external-arrow-icon.vue"
 
-const { page } = useData()
+const { page, site } = useData()
 const emit = defineEmits<{ 'explore-height': [height: number] }>()
 const isHome = computed(() => page.value.relativePath === "index.md")
 const exploreOpen = ref(false)
@@ -68,7 +68,7 @@ onUnmounted(() => {
         href="/"
         :aria-current="isHome ? 'page' : undefined"
       >
-        <span class="site-nav__name">Tom Lauwaerts</span>
+        <span class="site-nav__name">{{ site.title }}</span>
       </a>
       <div class="site-nav__links">
         <div

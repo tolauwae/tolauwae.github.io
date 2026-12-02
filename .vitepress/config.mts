@@ -5,7 +5,8 @@ import collapsibleSections from './markdown/collapsible-sections'
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
-  title: "tolauwae.github.io",
+  // Site name used in the page title, home header, navigation, and portrait description.
+  title: "Tom Lauwaerts",
   description: "Personal website",
   transformPageData(pageData) {
     if (pageData.frontmatter.layout === "paper" && pageData.params?.title) {

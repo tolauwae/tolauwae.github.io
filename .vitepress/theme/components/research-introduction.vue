@@ -1,5 +1,8 @@
 <script setup lang="ts">
+import {useData} from "vitepress"
 import ExternalArrowIcon from "./external-arrow-icon.vue"
+
+const {site} = useData()
 </script>
 
 <template>
@@ -32,7 +35,7 @@ import ExternalArrowIcon from "./external-arrow-icon.vue"
       <img
         class="research-introduction__portrait"
         src="/portrait.png"
-        alt="Portrait of Tom Lauwaerts"
+        :alt="`Portrait of ${site.title}`"
         width="1024"
         height="1537"
       >
