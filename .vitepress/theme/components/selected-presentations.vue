@@ -17,7 +17,7 @@ const selectedPresentations = presentations.slice(0, 2)
       <h3 id="presentations-heading">
         Presentations
       </h3><ArrowLink
-        class="selected-presentations__more view-all-link"
+        class="view-all-link"
         href="/presentations/"
         aria-label="View all presentations"
       >
@@ -72,11 +72,6 @@ const selectedPresentations = presentations.slice(0, 2)
 
 <style scoped>
 .selected-presentations { padding-block: var(--space-8); }
-
-.selected-presentations__more {
-  margin: auto 0;
-  justify-self: end;
-}
 
 .selected-presentations__list {
   display: grid;

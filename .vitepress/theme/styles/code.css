@@ -1,7 +1,7 @@
 
 pre {
     margin: var(--space-2) 0;
-    padding: var(--space-2) 0;
+    padding: var(--space-4) 0;
 }
 
 .vp-code {
@@ -10,7 +10,6 @@ pre {
     line-height: 1.5;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    background: linear-gradient(var(--lines), var(--lines)) calc(var(--space-8) - var(--space-1)) 0 / 1px 100% no-repeat;
 }
 
 .vp-code code {
@@ -24,7 +23,7 @@ pre {
     box-sizing: border-box;
     min-height: 1.5em;
     min-width: 0;
-    padding-left: var(--space-8);
+    padding: 0 var(--space-4) 0 var(--space-8);
 }
 
 .vp-code .line::after {
@@ -44,9 +43,15 @@ pre {
     left: 0;
     width: calc(var(--space-8) - var(--space-2));
     z-index: 1;
-    height: 1.5em;
-    background-color: var(--shallow);
-    color: var(--crust);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: calc(1.5em / 0.8);
+    background-color: var(--code-background);
+    color: var(--shade);
+    font-family: var(--monospace);
+    font-size: 0.8em;
+    line-height: 1;
     content: counter(code-line);
     counter-increment: code-line;
     text-align: right;
@@ -57,8 +62,10 @@ pre {
 .has-focused-lines .line:not(.has-focus),
 .has-focused-lines .line:not(.has-focus) span {
     color: var(--subtext);
-    opacity: 0.55;
+}
 
+.has-focused-lines .line:not(.has-focus) {
+    opacity: 0.75;
 }
 
 .vp-code .highlighted, .vp-code .has-focus {
@@ -67,15 +74,28 @@ pre {
 
 .vp-code .highlighted::before, .vp-code .has-focus::before {
     background-color: var(--code-highlight);
-    color: var(--subtext);
 }
 
 div[class*="language-"] {
-    background-color: var(--shallow);
-    border-radius: var(--space-2);
+    background-color: var(--code-background);
+    border-radius: 0;
     box-sizing: border-box;
 }
 
 div[class*="language-"] > .lang, button.copy {
     display: none;
+}
+
+@media (width <= 34rem) {
+    .vp-code {
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        white-space: pre;
+        overflow-wrap: normal;
+    }
+
+    .vp-code code {
+        width: max-content;
+        min-width: 100%;
+    }
 }

@@ -102,7 +102,7 @@ function moveLink(direction: number) {
           <h3 id="essays-heading">
             Latest Essays
           </h3><ArrowLink
-            class="home__more view-all-link"
+            class="view-all-link"
             href="/essays/"
             aria-label="View all essays"
           >
@@ -122,7 +122,7 @@ function moveLink(direction: number) {
           <h3 id="papers-heading">
             Latest Papers
           </h3><ArrowLink
-            class="home__more view-all-link"
+            class="view-all-link"
             href="/papers/"
             aria-label="View all papers"
           >
@@ -196,11 +196,6 @@ section {
 
 .section__fullwidth {
   grid-column: 1 / -1;
-}
-
-.home__more {
-  margin: auto 0;
-  justify-self: end;
 }
 
 @media (width <= 62rem) {
